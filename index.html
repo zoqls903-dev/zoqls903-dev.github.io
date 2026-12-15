@@ -532,7 +532,8 @@ let ac=null;
 function tone(f,d=.12,t='square',v=.06){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 const vib=()=>{try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}};
 async function keepAwake(){try{if('wakeLock'in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&code)keepAwake()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&code){keepAwake();if(isHost&&(!peer||peer.destroyed||peer.disconnected))rehost()}});
+setInterval(()=>{if(isHost&&code&&document.visibilityState==='visible'&&(!peer||peer.destroyed||peer.disconnected))rehost()},4000);
 
 try{$('nick').value=localStorage.getItem('dpq-nick')||''}catch(e){}
 const urlCode=()=>{const m=(location.hash||'').slice(1).toUpperCase();return /^[A-Z]{4}$/.test(m)?m:''};
@@ -557,6 +558,10 @@ function create(tries=0){
   p.on('error',e=>{if(e.type==='unavailable-id'&&tries<5){p.destroy();create(tries+1)}else if(!peer)err('방을 만들지 못했어요. 잠시 후 다시 시도하세요');});
   p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
 }
+let rhB=false;function rehost(n=0){if(!isHost||!code||(rhB&&n===0))return;rhB=true;const c=code;killPeer(peer);const p=new Peer(PFX+c.toLowerCase(),ICE);peer=p;
+  p.on('open',()=>{rhB=false;err('');pub()});p.on('connection',onGuest);
+  p.on('error',e=>{if(peer!==p)return;if(e.type==='unavailable-id'&&n<20){setTimeout(()=>{if(peer===p&&code===c)rehost(n+1)},2000)}else if(!p.open){rhB=false}});
+  p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});}
 function onGuest(c){
   c.on('data',d=>{
     if(!d||typeof d!=='object')return;
@@ -599,19 +604,21 @@ function join(c){
   if(peer){try{peer.destroy()}catch(e){}peer=null}
   const p=new Peer(ICE);
   let done=false;
-  const fail=t=>{if(!done){done=true;err(t);try{p.destroy()}catch(e){}}};
+  const fail=t=>{if(!done){done=true;try{p.destroy()}catch(e){}if(rj>0)autoRe(c);else err(t)}};
   const to=setTimeout(()=>fail('연결이 오래 걸려요. 같은 와이파이에 접속하거나 다시 시도해 주세요'),15000);
   p.on('open',id=>{
     myId=id;
     const cn=p.connect(PFX+c.toLowerCase(),{reliable:true});
-    cn.on('open',()=>{clearTimeout(to);done=true;peer=p;conn=cn;code=c;isHost=false;setHash(c);err('');$('wcode').textContent=c;cn.send({t:'hello',nm:myNm});keepAwake();});
+    cn.on('open',()=>{clearTimeout(to);done=true;rj=0;peer=p;conn=cn;code=c;isHost=false;setHash(c);err('');$('wcode').textContent=c;cn.send({t:'hello',nm:myNm});keepAwake();});
     cn.on('data',d=>{let m=d;if(typeof m==='string'){try{m=JSON.parse(m)}catch(e){return}}if(m&&m.t==='st'){view=m.g;lobby=Array.isArray(m.lobby)?m.lobby:[];render()}else if(m&&m.t==='emo'&&typeof m.p==='string'&&m.p!==myId&&Number.isInteger(m.e))showEmo(m.p,m.e)});
     cn.on('close',lost);
   });
-  p.on('error',e=>{if(e.type==='peer-unavailable'){clearTimeout(to);fail('그 코드의 방을 찾을 수 없어요')}else if(!done){clearTimeout(to);fail('연결에 실패했어요. 다시 시도해 주세요')}});
+  p.on('error',e=>{if(e.type==='peer-unavailable'){clearTimeout(to);fail('방을 찾을 수 없어요. 코드를 확인하거나, 방장이 카톡 등 다른 앱으로 나가 있으면 방장이 사이트로 돌아온 뒤 다시 입장해 주세요')}else if(!done){clearTimeout(to);fail('연결에 실패했어요. 다시 시도해 주세요')}});
 }
-function lost(){if(!code||isHost)return;err('방장과 연결이 끊겼어요. 입장을 다시 누르면 같은 닉네임으로 이어서 할 수 있어요');const c=code;cleanup();$('code').value=c;show('intro')}
-function cleanup(){clearTimeout(ht);try{peer&&peer.destroy()}catch(e){}peer=null;conn=null;conns={};code='';G=null;view=null;lobby=[];isHost=false;lastS=-1;try{wake&&wake.release()}catch(e){}}
+let rj=0;function lost(){if(!code||isHost)return;const c=code;cleanup();$('code').value=c;show('intro');autoRe(c)}
+function autoRe(c){if(rj>=10){rj=0;err('방장과 연결이 끊겼어요. 방장이 사이트 화면으로 돌아오면 입장을 다시 눌러 주세요');return}rj++;err('방장과 연결이 끊겨 다시 연결하는 중… ('+rj+'/10)');setTimeout(()=>{if(!code)join(c)},3000)}
+function killPeer(x){try{if(x){x.removeAllListeners&&x.removeAllListeners('disconnected');x.destroy()}}catch(e){}}
+function cleanup(){clearTimeout(ht);killPeer(peer);peer=null;conn=null;conns={};code='';G=null;view=null;lobby=[];isHost=false;lastS=-1;try{wake&&wake.release()}catch(e){}}
 function leave(){cleanup();setHash('');err('');show('intro')}
 function setHash(c){try{history.replaceState(null,'',location.pathname+location.search+(c?'#'+c:''))}catch(e){}}
 
