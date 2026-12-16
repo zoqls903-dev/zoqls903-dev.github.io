@@ -200,6 +200,7 @@ body #intro.scr{background:radial-gradient(85% 42% at 50% 0%,rgba(255,181,71,.24
 @keyframes bub{0%{opacity:0;margin-top:20px;transform:translate(-50%,0) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}80%{opacity:1}100%{opacity:0;margin-top:-50px;transform:translate(-50%,0) scale(1)}}
 .ch{position:relative}.stk{position:absolute;top:-9px;right:-4px;font-size:10px;font-weight:900;background:#ff6a00;color:#fff;border-radius:999px;padding:1px 5px}
 #mine{margin-top:auto;text-align:center;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--dim)}
+.kw{padding:10px 4px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.55;text-align:left}.kw:first-child{border-top:0}.kw .kq{font-weight:700;white-space:pre-wrap}.kw .ka{color:#7ee2a8;font-weight:800}.kw .km{color:#ff8a95;font-weight:700}.kw .ke{color:var(--dim);font-size:12.5px;white-space:pre-wrap}.kw .kd{float:right;background:none;border:1px solid var(--line);border-radius:8px;font-size:11px;padding:2px 8px;color:var(--dim);min-height:0;height:auto;width:auto}
 #mine b{display:block;font:34px "Black Han Sans";color:var(--me)}
 </style>
 <section id="game" class="scr">
@@ -234,6 +235,7 @@ body #intro.scr{background:radial-gradient(85% 42% at 50% 0%,rgba(255,181,71,.24
   <div id="wsub"></div>
   <div id="rank"></div>
   <div id="endb"><button class="btn red" id="again">같은 멤버로 한 판 더</button><button class="btn ghost leave">나가기</button></div>
+  <div class="rkbox"><div class="rkh">📝 나의 오답노트 <small id="kwS"></small></div><div id="kwE"></div><button type="button" class="rkmore" id="kwAll">누적 오답노트 보기</button></div>
   <div class="rkbox"><div class="rkh">🏆 누적 랭킹 <small id="rkEs"></small></div><div id="rkE" class="rkl"></div></div>
 </section>
 
@@ -844,14 +846,14 @@ function render(){
   if(!g||g.ph==='lobby'||!g.seats)return renderWait(g);
   if(g.ph==='end')return renderEnd(g);
   show('game');
-  if(g.s!==lastS){lastS=g.s;t0=Date.now();if(g.ph==='q'&&lastQ!==g.qi){lastQ=g.qi;myK=-1}sfx(g)}
+  if(g.s!==lastS){lastS=g.s;t0=Date.now();if(g.ph==='q'&&lastQ!==g.qi){lastQ=g.qi;myK=-1;if(g.qi===0)KGW=[]}sfx(g)}
   const me=mySeat(),q=qs(g)[g.qi],rev=g.ph==='rev';
   document.body.style.setProperty('--me',COL[Math.max(0,me)]);
   $('chips').style.gridTemplateColumns=`repeat(${g.seats.length>4?Math.ceil(g.seats.length/2):g.seats.length},minmax(0,1fr))`;
   $('chips').innerHTML=g.seats.map((s,i)=>`<div class="ch ${i===me?'me':''}" style="--c:${COL[i]}"><b>${esc(s.nm)}</b><div class="n">${g.sc[i]|0}</div><div class="s">${rev?(g.add[i]?`<span class="add">+${g.add[i]|0}</span>`:'—'):g.done[i]?'<span class="ok">✓ 완료</span>':'고민 중'}</div>${(g.stk&&g.stk[i]>=2)?`<div class="stk">🔥${g.stk[i]|0}연속</div>`:''}</div>`).join('');
   $('qt').innerHTML=(q.t==='sa'?'주관식':'객관식')+(g.qi>=g.n-3?' · <span class="dm">데스매치 ×2</span>':'');
   $('qn').textContent=`${TH[g.th]||''} · Q${g.qi+1} / ${g.n}`;
-  $('q').textContent=q.q;$('q').classList.toggle('long',g.th==='real');$('ans').classList.toggle('long',g.th==='real');
+  $('q').textContent=q.q;if(rev&&me>=0&&KLG!==g.sd+'-'+g.qi){KLG=g.sd+'-'+g.qi;kLog(g.th,q,right(q,g.pk[me]),g.pk[me])}$('q').classList.toggle('long',g.th==='real');$('ans').classList.toggle('long',g.th==='real');
   if(q.t==='mc'){
     $('ans').dataset.key='';
     const mk=rev&&me>=0?g.pk[me]:(me>=0&&g.done[me]?myK:-1);
@@ -901,9 +903,16 @@ function renderWait(g){
 $('ths').onclick=e=>{const b=e.target.closest('button');if(b){th=b.dataset.t;if(G&&G.ph==='lobby'){G.th=th;pub()}}};
 $('lens').onclick=e=>{const b=e.target.closest('button');if(b){nQ=+b.dataset.n;if(G&&G.ph==='lobby'){G.n=nQ;pub()}}};
 $('go').onclick=()=>{if(isHost)startGame()};
+/* ===== 개인 오답노트 (각자 기기에 저장) ===== */
+const KW_K='ks-wrong';let KGW=[],KLG='',kAll=false;
+const kGet=()=>{try{return JSON.parse(localStorage.getItem(KW_K))||[]}catch(e){return[]}};
+function kLog(th,q,ok,pk){try{const a=q.t==='mc'?q.o[q.a]:q.a;const my=q.t==='mc'?(Number.isInteger(pk)&&pk>=0?q.o[pk]:'(시간초과)'):(typeof pk==='string'&&pk?pk:'(미제출)');let w=kGet().filter(z=>z&&z.q!==q.q);if(!ok){const z={q:q.q,a,my,e:q.e,th,d:new Date().toLocaleDateString('sv')};w.unshift(z);KGW.push(z)}localStorage.setItem(KW_K,JSON.stringify(w.slice(0,500)))}catch(e){}}
+function kHTML(L,empty,del){if(!L.length)return '<div class="rkemp">'+empty+'</div>';return L.map((z,i)=>'<div class="kw">'+(del?'<button type="button" class="kd" data-kd="'+i+'">외웠어요 ✓</button>':'')+'<div class="kq">'+esc(z.q)+'</div><div>정답: <span class="ka">'+esc(z.a)+'</span></div><div>내 답: <span class="km">'+esc(z.my)+'</span></div><div class="ke">'+esc(z.e)+'</div></div>').join('')}
+function kDraw(){const e=$('kwE');if(!e)return;const all=kGet();e.innerHTML=kAll?kHTML(all,'누적 오답노트가 비어 있어요 ✨',true):kHTML(KGW,'이번 판은 전부 맞혔어요! 🎉',false);const s=$('kwS');if(s)s.textContent=kAll?'누적 '+all.length+'문제 · 다시 맞히면 자동 삭제':(KGW.length?'이번 판 '+KGW.length+'문제 · 내 폰에만 저장':'');const b=$('kwAll');if(b)b.textContent=kAll?'이번 판 오답만 보기':'누적 오답노트 보기 ('+all.length+')'}
+document.addEventListener('click',ev=>{const d=ev.target.closest&&ev.target.closest('[data-kd]');if(d){const w=kGet();w.splice(+d.dataset.kd,1);try{localStorage.setItem(KW_K,JSON.stringify(w))}catch(e){}kDraw();return}if(ev.target.id==='kwAll'){kAll=!kAll;kDraw()}});
 function renderEnd(g){
   show('end');
-  if(g.s!==lastS){lastS=g.s;rkEnd(g);tone(392,.2,'triangle');setTimeout(()=>tone(523,.2,'triangle'),180);setTimeout(()=>tone(784,.4,'triangle'),360)}
+  if(g.s!==lastS){lastS=g.s;rkEnd(g);kAll=false;kDraw();tone(392,.2,'triangle');setTimeout(()=>tone(523,.2,'triangle'),180);setTimeout(()=>tone(784,.4,'triangle'),360)}
   const r=g.seats.map((s,i)=>({nm:s.nm,sc:g.sc[i]|0,i})).sort((a,b)=>b.sc-a.sc);
   const top=r.filter(x=>x.sc===r[0].sc);
   $('win').textContent=top.length>1?'공동 우승':`${r[0].nm} 우승`;
