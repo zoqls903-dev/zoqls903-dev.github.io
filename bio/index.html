@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0e1d19">
+<title>생물왕 김현서</title>
+<meta name="description" content="세포와 물질대사(효소~광합성) 시험 대비 퀴즈 · 생물왕 김현서">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Great+Vibes&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1d19;--card:#16302a;--line:#28503f;--ink:#f2fff8;--dim:#9fc2b3;--red:#21b874;--deep:#123b2c}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.d{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input{font:16px "Noto Sans KR",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;height:54px;padding:0 16px;width:100%;outline:none}
+input:focus{border-color:var(--red)}
+.scr{display:none;min-height:100dvh;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
+.scr.on{display:flex}
+.btn{height:56px;border-radius:12px;font:21px "Jua",sans-serif;letter-spacing:.02em;width:100%}
+.red{background:var(--red);color:#fff;box-shadow:0 10px 36px rgba(33,184,116,.32)}
+.ghost{border:1px solid var(--line);background:var(--card)}
+.err{color:#ff7d8a;min-height:22px;font-size:14px;text-align:center;margin-top:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>#bgmb{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:999;background:rgba(10,4,6,.78);color:#fff;border:1px solid rgba(33,184,116,.6);border-radius:999px;padding:7px 12px;font:700 12px/1 system-ui,sans-serif;min-height:0;width:auto;box-shadow:0 2px 10px rgba(0,0,0,.5)}#bgmb.off{opacity:.55;border-color:#555}body>section{padding-bottom:calc(58px + env(safe-area-inset-bottom))}</style>
+<style>
+.rkbox{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 8px;text-align:left}
+.rkh{font:900 15px/1.3 system-ui,sans-serif;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rkh small{font-weight:600;font-size:11px;color:var(--dim)}
+.rkr{display:grid;grid-template-columns:22px auto minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);font-size:13px}
+.rkl>.rkr:first-child{border-top:0}
+.rkr .no{font:16px "Jua",sans-serif;color:var(--dim);text-align:center}
+.rkl>.rkr:nth-child(1) .no{color:#ffd54a}.rkl>.rkr:nth-child(2) .no{color:#cfd6e0}.rkl>.rkr:nth-child(3) .no{color:#e0995a}
+.rkr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tier{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;white-space:nowrap}
+.tier.t0{background:rgba(255,213,74,.15);color:#ffd54a}.tier.t1{background:rgba(120,170,255,.14);color:#8fb6ff}.tier.t2{background:rgba(190,140,95,.18);color:#d9a877}
+.rkr .wn{font-weight:800;white-space:nowrap}.rkr .pt{color:var(--dim);font-size:12px;min-width:52px;text-align:right;white-space:nowrap}
+.rkr.me{background:rgba(255,255,255,.07);border-radius:8px}
+.rkgap{text-align:center;color:var(--dim);font-size:12px;line-height:1}
+.rkemp{color:var(--dim);font-size:13px;text-align:center;padding:10px 0}
+#intro .rkmore,.rkmore{display:block;margin:4px auto 2px;background:none;border:0;color:var(--dim);font-size:12px;text-decoration:underline;min-height:0;height:auto;width:auto;padding:4px 8px;box-shadow:none}
+</style>
+
+</head>
+<body>
+
+<style>
+#intro{justify-content:center;background:radial-gradient(120% 60% at 50% 0%,#155c43 0%,#0f2a22 42%,transparent 72%);max-width:none}
+#intro>*{width:min(440px,100%);margin-inline:auto}
+.eye{width:150px;aspect-ratio:2/1;display:block;margin:0 auto 12px}
+#intro h1{font-size:clamp(40px,11vw,58px);text-align:center;text-shadow:0 0 28px rgba(33,184,116,.45)}.hx{color:#7dffbe;text-shadow:0 0 18px rgba(125,255,190,.45)}#q{white-space:pre-line}.lee{font-family:"Great Vibes",cursive;font-size:1.35em;margin-left:.12em;color:#ffd54a;text-shadow:0 0 18px rgba(255,213,74,.45);font-weight:400}.eye{width:170px;aspect-ratio:4/3}
+.tag{color:var(--dim);text-align:center;margin:10px auto 26px}
+.lbl{font-size:13px;color:var(--dim);margin:0 0 6px 4px}
+.join{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;margin-top:10px}
+.join input{text-transform:uppercase;letter-spacing:.3em;text-align:center;font-weight:900}
+.or{text-align:center;color:var(--dim);font-size:13px;margin:16px 0 10px}
+.how{margin-top:24px;color:var(--dim);font-size:14px}
+.how summary{color:var(--ink);cursor:pointer;padding:8px 0}
+.how li{margin:4px 0}
+#conn{font-size:13px;color:var(--dim);text-align:center;margin-top:14px}
+</style>
+<section id="intro" class="scr on">
+  <svg class="eye" viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="58" r="38" fill="#2b1d16"/><circle cx="100" cy="66" r="31" fill="#ffe0c7"/><path d="M69 60Q72 30 100 30 128 30 131 60 118 46 100 48 82 46 69 60Z" fill="#2b1d16"/><rect x="80" y="62" width="16" height="12" rx="5" fill="none" stroke="#1b3d31" stroke-width="2.4"/><rect x="104" y="62" width="16" height="12" rx="5" fill="none" stroke="#1b3d31" stroke-width="2.4"/><path d="M96 67h8" stroke="#1b3d31" stroke-width="2.4"/><circle cx="88" cy="68" r="2.6" fill="#2b2238"/><circle cx="112" cy="68" r="2.6" fill="#2b2238"/><path d="M92 84Q100 90 108 84" stroke="#2b2238" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="79" cy="80" rx="5" ry="3" fill="#ff9fb5" opacity=".6"/><ellipse cx="121" cy="80" rx="5" ry="3" fill="#ff9fb5" opacity=".6"/><path d="M58 104h84v40H58Z" fill="#21b874" rx="6"/><path d="M100 104v40" stroke="#0e1d19" stroke-width="2"/><ellipse cx="79" cy="124" rx="15" ry="9" fill="#f2fff8"/><path d="M68 124q5-6 10 0t10 0" stroke="#21b874" stroke-width="2" fill="none"/><path d="M114 132c4-14 14-18 22-18-1 10-9 18-22 18z" fill="#7dffbe"/><path d="M114 132l14-12" stroke="#155c43" stroke-width="1.6"/><path d="M28 18q8 10 0 20t0 20M44 18q-8 10 0 20t0 20" stroke="#7dffbe" stroke-width="2.4" fill="none"/><path d="M30 28h12M30 48h12" stroke="#7dffbe" stroke-width="1.6"/><text x="150" y="40" font-size="18" fill="#ffd54a" font-family="Jua">ATP</text><text x="156" y="64" font-size="16">⚡</text></svg>
+  <h1>생물왕 <span class="hx">김현서</span></h1>
+  <p class="tag">세포와 물질대사 · 효소부터 광합성까지 🧬<br>틀린 건 오답노트로, 시험장에선 만점으로 💯</p>
+  <div class="lbl">닉네임</div>
+  <input id="nick" maxlength="10" placeholder="닉네임 (예: 현서)" autocomplete="off">
+  <div class="or">닉네임 쓰고 공부 시작! 친구랑 대결하려면 코드로 입장</div>
+  <button class="btn red" id="mk">공부 시작하기 ✏️</button>
+  <div class="join"><input id="code" maxlength="4" placeholder="코드" autocomplete="off" aria-label="방 코드"><button class="btn ghost" id="jn">입장</button></div>
+  <div class="err" id="err"></div>
+  <div id="conn"></div>
+  <div class="rkbox" id="rkIbox"><div class="rkh">📒 나의 공부 기록</div><div id="rkI" class="rkl"></div><button type="button" class="rkmore" id="rkMore">오답노트 보기</button></div>
+  <details class="how"><summary>이렇게 공부해요</summary><ul>
+    <li>시험 범위: <b>세포와 물질대사</b> — 효소의 작용 원리 → 세포호흡(해당과정·피루브산 산화·TCA 회로·전자 전달계) → 발효 → 광합성(명반응·탄소 고정 반응).</li>
+    <li><b>빈출 🧬</b>: 개념·용어·장소·수치 등 기본 빈출 문제. <b>고난이도 🔥</b>: ㄱㄴㄷ 합답형, 저해제·실험·그래프 해석, 계산 문제.</li>
+    <li>객관식 <b>40초</b>, 주관식 <b>45초</b>. 정답 공개 후 해설을 충분히 읽고 <b>다음 문제 ▶</b>.</li>
+    <li>틀린 문제는 <b>오답노트</b>에 자동 저장되고, 나중에 다시 맞히면 지워져요.</li>
+    <li>친구와 대결하려면 공부방의 방 코드를 공유하세요.</li>
+  </ul></details>
+</section>
+
+<style>
+#wait{gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top button{height:44px;padding:0 12px;color:var(--dim);font-size:14px}
+.codebox{text-align:center;padding:26px 16px;border-radius:18px;background:linear-gradient(160deg,#155c43,#16302a 70%);border:1px solid #2f8f68}
+.codebox .k{font-size:13px;color:var(--dim)}
+.codebox .c{font:clamp(64px,20vw,96px) "Jua";letter-spacing:.14em;color:#fff;margin:6px 0 4px;text-shadow:0 0 30px rgba(33,184,116,.6)}
+.codebox .s{font-size:14px;color:var(--dim)}
+#plist{display:grid;gap:8px}
+.pl{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;height:56px}
+.pl i{width:14px;height:14px;transform:rotate(45deg);border-radius:2px;flex:none}
+.pl b{flex:1;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.pl.empty{border-style:dashed;color:var(--dim);justify-content:center}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:46px;border-radius:10px;border:1px solid var(--line);color:var(--dim)}
+.seg button[aria-pressed=true]{border-color:var(--red);background:var(--deep);color:var(--ink)}
+#hostbox{display:grid;gap:10px;margin-top:auto}
+.ths{flex-direction:column}.ths button{height:50px;font:18px "Jua",sans-serif}
+.thbox{text-align:center;color:var(--dim);font-size:14px}.thbox b{display:block;font:24px "Jua";color:var(--red)}
+#guestnote{margin-top:auto;text-align:center;color:var(--dim);padding:18px}
+</style>
+<section id="wait" class="scr">
+  <div class="top"><span class="d" style="font-size:20px">공부방</span><button class="leave">나가기</button></div>
+  <div class="codebox"><div class="k">방 코드</div><div class="c" id="wcode"></div><div class="s">혼자 공부할 땐 아래에서 바로 시작! 친구랑 하려면 링크를 보내요</div><button class="btn ghost" id="share" style="margin-top:14px;height:48px;font-size:17px">초대 링크 공유</button><div class="s" id="shmsg" style="min-height:20px;margin-top:6px"></div></div>
+  <div id="plist"></div>
+  <div class="thbox" id="thbox">테마 <b id="thname"></b></div>
+  <div id="hostbox"><div class="lbl">레벨</div><div class="seg ths" id="ths"></div><div class="lbl">문제 수</div><div class="seg" id="lens"></div><button class="btn red" id="go">게임 시작</button><div class="err" id="werr"></div></div>
+  <div id="guestnote">방장이 시작하기를 기다리는 중…</div>
+  <div class="rkbox"><div class="rkh">📒 나의 공부 기록</div><div id="rkW" class="rkl"></div></div>
+</section>
+
+<style>
+#game{gap:10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ch{border-radius:10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);padding:6px 6px 5px;text-align:center;transition:opacity .2s}
+.ch b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch .n{font:22px "Jua";color:var(--c)}
+.ch .s{font-size:11px;color:var(--dim);height:16px}
+.ch.me{box-shadow:0 0 0 2px var(--ink) inset}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-top:4px}
+.dm{background:var(--red);color:#fff;padding:1px 8px;border-radius:4px;font-weight:900}
+.bar{height:5px;background:#23212b;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red)}
+#q{font:clamp(23px,6.4vw,32px)/1.28 "Jua";text-align:center;word-break:keep-all;padding:12px 4px;min-height:96px;display:flex;align-items:center;justify-content:center}
+#ans{display:grid;gap:8px} #q.long{font:600 16px/1.6 system-ui,-apple-system,sans-serif;text-align:left;justify-content:flex-start;min-height:0;padding:10px 6px} #ans.long{gap:6px} #ans.long button{font-size:15px;min-height:46px;font-weight:600}
+#ans button{min-height:52px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:8px 14px;text-align:left;font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center;word-break:keep-all}
+#ans button span{color:var(--dim);font-size:13px;width:14px;flex:none}
+#ans button.ok{background:#124a29;border-color:#25c46c}
+#status{text-align:center;font:19px "Jua";min-height:28px;color:var(--ink)}
+#ans button.mine{border-color:var(--me);background:color-mix(in srgb,var(--me) 20%,var(--card))}
+#ans button.ok.mine{background:#124a29;border-color:#25c46c}
+#ans button.no{background:var(--deep);border-color:var(--red)}
+#ans button:disabled{color:inherit}
+#ans .who{margin-left:auto;display:flex;gap:4px;flex:none}
+#ans .who i{width:12px;height:12px;border-radius:50%;display:block}
+.ch .ok{font-size:11px;color:#7ee2a8}
+.ch .add{font-size:12px;font-weight:900;color:#7ee2a8}
+.saf{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px}
+.saf input{font-size:18px;font-weight:700}
+.saf input:disabled{opacity:.7}
+.saf button:disabled{opacity:.4}
+.sanote{font-size:13px;color:var(--dim);text-align:center}
+.sar{text-align:center;padding:10px;border-radius:12px;background:#124a29;border:1px solid #25c46c}
+.sak{font-size:12px;color:#a7f0c4}.saa{font:26px "Jua"}
+.sap{display:grid;grid-template-columns:12px minmax(0,auto) minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.sap i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.sap b{font-size:14px;white-space:nowrap}.sap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.sap em{font-style:normal;font-weight:900}.sap.ok em{color:#7ee2a8}.sap.no em{color:#ff8a95}.sap.no span{color:var(--dim)}
+.exp{padding:12px 14px;border-radius:12px;background:#1b1a22;border-left:4px solid var(--red);font-size:15px;line-height:1.5}
+.exp b{display:block;font-size:12px;color:var(--red);margin-bottom:2px}
+#emo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#emo button{min-width:44px;height:40px;padding:0 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:20px}
+#emo button.t{font-size:13px;font-weight:900}
+#emo button:active{transform:scale(.9)}
+.bub{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,0);font-size:34px;text-align:center;animation:bub 1.8s ease-out forwards;white-space:nowrap}
+.bub small{display:block;font-size:11px;font-weight:900;color:#fff;background:var(--c);border-radius:6px;padding:1px 6px}
+.bub b{display:inline-block;font-size:16px;font-weight:900;background:#fff;color:#0e1d19;border-radius:12px;padding:6px 10px}
+@keyframes bub{0%{opacity:0;margin-top:20px;transform:translate(-50%,0) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.1)}80%{opacity:1}100%{opacity:0;margin-top:-50px;transform:translate(-50%,0) scale(1)}}
+.ch{position:relative}.stk{position:absolute;top:-9px;right:-4px;font-size:10px;font-weight:900;background:#ff6a00;color:#fff;border-radius:999px;padding:1px 5px}
+#mine{margin-top:auto;text-align:center;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--dim)}
+#qs{text-align:center;min-height:0}#qs:empty{display:none}.say{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;color:var(--ink)}.opt{display:flex;gap:6px}.opt>button[data-k]{flex:1}#ans .opt .say{flex:none;width:50px;min-height:52px;border-radius:12px;justify-content:center;padding:0;font-size:20px}.nx{margin-top:10px;height:50px}.wn{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}.wn:first-child{border-top:0}.wn .wq{font-weight:700}.wn .wa{color:#7ee2a8;font-weight:800}.wn .we{color:var(--dim);font-size:12.5px}.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;padding:4px 0}.stt b{display:block;font:22px Jua;color:var(--red)}.stt span{font-size:11.5px;color:var(--dim)}.cheer{text-align:center;font-size:13.5px;padding:6px 4px 2px}
+#cpm{position:fixed;inset:0;z-index:1000;background:rgba(10,10,25,.82);display:none;align-items:center;justify-content:center;padding:16px}.cpw{width:min(380px,100%);display:grid;gap:8px;max-height:100%;overflow:auto}.cpw img{width:100%;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}.cph{text-align:center;font:24px Jua;color:#ffd54a}.cpb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpb .btn{height:48px;font-size:16px}.tst{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:1001;background:#2b2f5a;border:1px solid var(--red);color:#fff;padding:12px 16px;border-radius:14px;font-weight:700;font-size:14px;text-align:center;width:max-content;max-width:90vw;box-shadow:0 6px 24px rgba(0,0,0,.4)}.att{text-align:center;padding:8px 4px 10px;font-size:15px;font-weight:700}.att b{font:24px Jua;color:#ffd54a}.att small{display:block;font-weight:500;font-size:12px;color:var(--dim);margin-top:2px;line-height:1.5}.cpl{display:grid;gap:6px;margin:4px 0 8px}.cplh{font-size:13px;font-weight:800}.cpi{text-align:left;background:linear-gradient(90deg,#4a3a20,#2a2440);border:1px solid #8a6d2a;border-radius:10px;padding:9px 12px;font-weight:800;font-size:14px}.cpi small{color:var(--dim);font-weight:500;font-size:11.5px;margin-left:4px}
+#mine b{display:block;font:34px "Jua";color:var(--me)}
+</style>
+<section id="game" class="scr">
+  <div id="chips"></div>
+  <div class="meta"><span id="qn"></span><span id="qt"></span></div>
+  <div class="bar"><i id="tbar"></i></div>
+  <div id="q"></div>
+  <div id="qs"></div>
+  <div id="ans"></div>
+  <div id="status"></div>
+  <div id="emo" aria-label="이모티콘 보내기"></div>
+  <div id="mine"></div>
+</section>
+
+<style>
+#end{justify-content:center;gap:10px;background:radial-gradient(100% 50% at 50% 0%,#155c43,transparent 70%);max-width:none}
+#end>*{width:min(460px,100%);margin-inline:auto}
+#end .k{color:var(--red);font-weight:900;text-align:center;letter-spacing:.1em}
+#win{font-size:clamp(40px,11vw,62px);text-align:center}
+#wsub{color:var(--dim);text-align:center;margin-bottom:14px}
+#rank{display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px}
+.rk .n{font:24px "Jua"}
+.rk b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .s{font-size:12px;padding:2px 8px;border-radius:4px;background:#1f3328;color:#7ee2a8}
+.rk .s.x{background:var(--deep);color:#ff8a95}
+.rk .p{font:22px "Jua"}
+#endb{display:grid;gap:8px;margin-top:14px}
+</style>
+<section id="end" class="scr">
+  <div class="k">STUDY COMPLETE</div>
+  <h2 id="win"></h2>
+  <div id="wsub"></div>
+  <div id="rank"></div>
+  <div id="endb"><button class="btn red" id="again">한 판 더 공부하기 ✏️</button><button class="btn ghost leave">나가기</button></div>
+  <div class="rkbox"><div class="rkh">📝 이번 판 오답노트 <small id="rkEs"></small></div><div id="rkE" class="rkl"></div></div>
+</section>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script async src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+{
+const B={"basic":[["m","[물질대사] 작은 분자를 큰 분자로 합성하며 에너지가 흡수되는 반응은?","동화작용","이화작용","세포호흡","발효","동화작용 = 합성·흡열(예: 광합성, 단백질 합성). 이화작용 = 분해·발열(예: 세포호흡)."],["m","[물질대사] 이화작용의 예로 옳은 것은?","세포호흡","광합성","단백질 합성","글리코젠 합성","세포호흡은 포도당을 분해하며 에너지를 방출하는 이화작용."],["p","[ATP] ATP의 구성 요소로 옳은 것은?","아데닌 + 리보스 + 인산 3개","아데닌 + 디옥시리보스 + 인산 3개","아데닌 + 리보스 + 인산 1개","구아닌 + 리보스 + 인산 3개","아데닌 + 리보스 + 인산 2개","ATP = 아데노신(아데닌+리보스) + 인산 3개. 인산과 인산 사이 결합(고에너지 인산 결합)이 끊어질 때 에너지 방출."],["m","[ATP] ATP가 ADP와 무기 인산으로 가수분해될 때 일어나는 일은?","에너지가 방출된다","에너지가 흡수된다","포도당이 합성된다","산소가 발생한다","ATP → ADP + Pi + 에너지. 이 에너지가 근육 수축·능동 수송·물질 합성 등에 쓰임."],["m","[효소] 효소가 화학 반응 속도를 빠르게 하는 원리는?","활성화 에너지를 낮춘다","반응열을 줄인다","반응물의 에너지를 높인다","생성물의 양을 늘린다","효소는 활성화 에너지만 낮춤. 반응열(반응물-생성물 에너지 차)과 평형은 변하지 않음 ★"],["m","[효소] 효소가 있을 때와 없을 때 같은 값을 갖는 것은?","반응열","활성화 에너지","반응 속도","효소-기질 복합체 형성 여부","효소는 활성화 에너지를 낮출 뿐, 반응물과 생성물의 에너지 차이(반응열)는 동일."],["m","[효소] 효소가 특정 기질하고만 반응하는 성질은?","기질 특이성","변성","포화 현상","피드백 저해","활성 부위와 입체 구조가 맞는 기질만 결합 → 기질 특이성 (자물쇠-열쇠)."],["m","[효소] 기질이 결합하는 효소의 특정 부위는?","활성 부위","다른 자리","보조 인자","조효소","활성 부위(active site)에 기질이 결합해 효소-기질 복합체 형성."],["m","[효소] 반응이 끝난 뒤 효소의 상태로 옳은 것은?","변하지 않고 재사용된다","생성물로 바뀐다","분해되어 사라진다","기질과 영구 결합한다","효소는 반응 전후 변하지 않아 재사용 가능 → 적은 양으로도 많은 반응 촉매."],["m","[효소] 대부분 효소의 주성분은?","단백질","탄수화물","지질","핵산","대부분 효소는 단백질이라 열·pH에 의해 입체 구조가 변하는 변성이 일어남."],["p","[효소] 주효소와 보조 인자가 결합한 완전한 효소를 무엇이라 하는가?","전효소","조효소","주효소","보결족","기질","전효소 = 주효소(단백질) + 보조 인자(조효소 또는 금속 이온). 둘 중 하나만으로는 활성 없음."],["m","[효소] 비타민에서 유래한 유기 보조 인자의 예는?","NAD⁺","Mg²⁺","Fe²⁺","Zn²⁺","NAD⁺, FAD, 조효소 A 등은 비타민 유래 조효소. 금속 이온(Mg²⁺, Fe²⁺, Zn²⁺)은 무기 보조 인자."],["m","[효소] 온도가 최적 온도보다 지나치게 높아지면 효소 반응 속도가 감소하는 이유는?","효소 단백질이 변성되기 때문","기질이 증발하기 때문","활성화 에너지가 낮아지기 때문","반응열이 커지기 때문","고온 → 단백질 입체 구조 변화(변성) → 활성 부위 모양 변화 → 기질 결합 불가."],["m","[효소] 사람의 위에서 작용하는 펩신의 최적 pH에 가장 가까운 값은?","2","7","8","11","펩신 ≈ pH 2(산성), 침 속 아밀레이스 ≈ pH 7, 트립신 ≈ pH 8."],["m","[효소] 이자액 속 트립신의 최적 pH에 가장 가까운 값은?","8","2","5","11","트립신은 약염기성(pH 8 부근)인 소장에서 작용."],["m","[효소] 효소 농도가 일정할 때 기질 농도를 계속 높이면 반응 속도는?","증가하다가 일정해진다","계속 증가한다","계속 감소한다","변하지 않는다","모든 효소의 활성 부위가 기질과 결합(포화)하면 더 이상 빨라지지 않음."],["m","[효소] 기질 농도가 충분히 높을 때 반응 속도를 더 높이려면?","효소 농도를 높인다","기질을 더 넣는다","경쟁적 저해제를 넣는다","온도를 100℃로 높인다","포화 상태에서는 효소 양이 제한 요인 → 효소 농도를 높여야 최대 속도 증가."],["p","[효소 저해] 경쟁적 저해제에 대한 설명으로 옳은 것은?","기질과 구조가 비슷해 활성 부위에 결합한다","활성 부위가 아닌 다른 자리에 결합한다","기질 농도를 높여도 저해 효과가 줄지 않는다","최대 반응 속도를 낮춘다","효소를 영구적으로 변성시킨다","경쟁적 저해제는 활성 부위를 두고 기질과 경쟁 → 기질 농도를 높이면 저해 극복, 최대 속도 동일 ★"],["p","[효소 저해] 비경쟁적 저해제에 대한 설명으로 옳은 것은?","활성 부위가 아닌 곳에 결합해 활성 부위 구조를 바꾼다","기질과 구조가 비슷하다","기질 농도를 높이면 저해가 사라진다","최대 반응 속도는 변하지 않는다","기질과 활성 부위를 두고 경쟁한다","비경쟁적 저해제는 다른 자리 결합 → 활성 부위 모양 변화 → 기질 농도를 높여도 최대 속도 감소."],["m","[효소 저해] 기질 농도를 매우 높였을 때 저해 효과가 거의 사라지는 저해제는?","경쟁적 저해제","비경쟁적 저해제","중금속 이온","변성제","기질이 압도적으로 많으면 활성 부위를 기질이 차지 → 경쟁적 저해 극복."],["m","[효소 조절] 대사 경로의 최종 산물이 앞 단계 효소의 작용을 억제하는 것은?","피드백 저해","경쟁적 저해","효소 변성","기질 특이성","최종 산물이 많아지면 첫 효소를 저해 → 과잉 생산 방지(음성 피드백)."],["p","[효소 분류] 큰 분자를 물을 첨가해 작은 분자로 분해하는 효소군은?","가수 분해 효소","산화 환원 효소","전이 효소","이성질화 효소","연결 효소","예: 아밀레이스, 펩신, 라이페이스 = 가수 분해 효소."],["p","[효소 분류] 탈수소 효소처럼 전자나 수소를 다른 분자에 전달하는 효소군은?","산화 환원 효소","가수 분해 효소","전이 효소","제거 부가 효소","연결 효소","탈수소 효소는 수소(전자)를 NAD⁺ 등에 전달 → 산화 환원 효소."],["p","[효소 분류] ATP의 에너지를 이용해 두 분자를 결합시키는 효소군은?","연결 효소","전이 효소","이성질화 효소","가수 분해 효소","산화 환원 효소","예: DNA 연결 효소(라이게이스)."],["m","[효소 분류] 한 분자 내 원자 배열을 바꿔 이성질체로 만드는 효소군은?","이성질화 효소","전이 효소","연결 효소","가수 분해 효소","포도당-6-인산 ↔ 과당-6-인산 전환처럼 분자식은 같고 구조만 바꿈."],["m","[세포호흡] 해당과정이 일어나는 장소는?","세포질","미토콘드리아 기질","미토콘드리아 내막","엽록체 스트로마","해당과정은 세포질(세포질 기질)에서, 산소 없이도 일어남 ★"],["m","[세포호흡] TCA 회로(시트르산 회로)가 일어나는 장소는?","미토콘드리아 기질","세포질","미토콘드리아 내막","막 사이 공간","피루브산 산화·TCA 회로 = 미토콘드리아 기질, 전자 전달계 = 미토콘드리아 내막."],["m","[세포호흡] 전자 전달계가 있는 장소는?","미토콘드리아 내막","미토콘드리아 외막","미토콘드리아 기질","세포질","내막(크리스타)에 전자 전달 효소와 ATP 합성 효소가 있음."],["m","[해당과정] 포도당 1분자가 해당과정을 거쳐 생성되는 피루브산 수는?","2분자","1분자","3분자","6분자","포도당(C6) → 피루브산(C3) 2분자."],["p","[해당과정] 포도당 1분자당 해당과정의 결과로 옳은 것은?","ATP 2분자 순생성, NADH 2분자 생성","ATP 4분자 순생성, NADH 2분자 생성","ATP 2분자 순생성, FADH₂ 2분자 생성","ATP 2분자 소모, NADH 생성 없음","ATP 36분자 생성","2 ATP 소모 + 4 ATP 생성 = 순 2 ATP, NADH 2. 기질 수준 인산화로 ATP 생성 ★"],["m","[해당과정] 해당과정에서 ATP가 만들어지는 방식은?","기질 수준 인산화","산화적 인산화","광인산화","화학 삼투","효소가 기질의 인산기를 ADP에 직접 옮겨 ATP 생성 = 기질 수준 인산화."],["m","[해당과정] 해당과정에 대한 설명으로 옳은 것은?","산소가 없어도 일어난다","산소가 반드시 필요하다","CO₂가 발생한다","미토콘드리아에서 일어난다","해당과정은 O₂ 불필요, CO₂ 발생 없음. 그래서 발효에서도 해당과정은 그대로 일어남."],["p","[피루브산 산화] 피루브산 1분자가 미토콘드리아에서 아세틸 CoA로 될 때 생성되는 것은?","CO₂ 1분자, NADH 1분자","CO₂ 2분자, NADH 1분자","CO₂ 1분자, FADH₂ 1분자","ATP 2분자","O₂ 1분자","피루브산(C3) → 아세틸기(C2) + CO₂ + NADH. 탈탄산·탈수소 반응."],["m","[TCA 회로] 아세틸 CoA의 아세틸기(C2)가 결합하는 4탄소 화합물은?","옥살아세트산","시트르산","피루브산","말산","아세틸기(C2) + 옥살아세트산(C4) → 시트르산(C6). 회로 끝에 옥살아세트산 재생 ★"],["m","[TCA 회로] 아세틸기와 옥살아세트산이 결합해 처음 만들어지는 6탄소 화합물은?","시트르산","α-케토글루타르산","석신산","푸마르산","그래서 시트르산 회로라고도 부름."],["p","[TCA 회로] 아세틸 CoA 1분자가 TCA 회로를 한 바퀴 돌 때 생성되는 것은?","NADH 3, FADH₂ 1, ATP 1, CO₂ 2","NADH 2, FADH₂ 2, ATP 1, CO₂ 2","NADH 3, FADH₂ 1, ATP 2, CO₂ 3","NADH 4, FADH₂ 1, ATP 1, CO₂ 1","NADH 3, FADH₂ 0, ATP 1, CO₂ 2","1회전: NADH 3, FADH₂ 1, ATP(GTP) 1, CO₂ 2. 포도당 1분자 = 2회전 ★"],["m","[세포호흡] 포도당 1분자가 완전 분해될 때 발생하는 CO₂ 분자 수는?","6","2","4","12","피루브산 산화 2 + TCA 회로 4 = 6 CO₂."],["m","[세포호흡] 포도당 1분자 분해 시 생성되는 NADH 총 개수는?","10","8","6","12","해당과정 2 + 피루브산 산화 2 + TCA 회로 6 = 10 NADH. FADH₂는 2."],["m","[전자 전달계] 전자 전달계의 최종 전자 수용체는?","O₂","NAD⁺","FAD","CO₂","O₂가 전자와 H⁺를 받아 H₂O 생성. 산소가 없으면 전자 전달 중단 ★"],["m","[전자 전달계] 전자 전달 과정에서 H⁺가 능동 수송되는 방향은?","기질 → 막 사이 공간","막 사이 공간 → 기질","세포질 → 기질","기질 → 세포질","전자가 전달되며 방출된 에너지로 H⁺를 막 사이 공간으로 퍼냄 → 농도 기울기 형성."],["m","[화학 삼투] 미토콘드리아에서 ATP 합성 효소를 통해 H⁺가 이동하는 방향은?","막 사이 공간 → 기질","기질 → 막 사이 공간","기질 → 세포질","외막 → 내막","H⁺ 농도 기울기를 따라 확산하며 ATP 합성 = 화학 삼투에 의한 산화적 인산화."],["m","[세포호흡] 세포호흡에서 가장 많은 ATP가 만들어지는 단계는?","산화적 인산화(전자 전달계)","해당과정","피루브산 산화","TCA 회로","포도당 1분자당 최대 약 32 ATP 중 약 28 ATP가 산화적 인산화에서."],["m","[세포호흡] NADH 1분자가 전자 전달계에서 만들어 내는 ATP 수(교과서 기준)는?","약 2.5분자","약 1.5분자","약 3분자","약 1분자","NADH ≈ 2.5 ATP, FADH₂ ≈ 1.5 ATP (FADH₂는 전자 전달계 중간으로 전자를 넘겨 H⁺를 덜 퍼냄)."],["m","[세포호흡] 포도당 1분자의 산소호흡으로 얻을 수 있는 최대 ATP 수(교과서 기준)는?","32분자","2분자","4분자","38분자","기질 수준 인산화 4 + NADH 10×2.5 + FADH₂ 2×1.5 = 32. (예전 교과서 36~38은 옛 기준)"],["m","[세포호흡] 산소호흡에서 생성된 H₂O의 산소 원자는 어디서 왔을까?","O₂","포도당","CO₂","NADH","O₂가 최종 전자 수용체로 H₂O가 됨. 반면 CO₂의 산소는 포도당(유기물)·물에서 유래."],["m","[발효] 효모의 알코올 발효 산물은?","에탄올과 CO₂","젖산","젖산과 CO₂","에탄올과 O₂","피루브산 → 아세트알데하이드 + CO₂ → (NADH 산화) → 에탄올."],["m","[발효] 근육 세포나 젖산균의 발효 산물은?","젖산","에탄올","CO₂와 에탄올","아세트산과 O₂","피루브산이 NADH의 전자를 받아 젖산으로 환원. CO₂ 발생 없음 ★"],["m","[발효] 발효 과정에서 피루브산이 환원되는 가장 중요한 이유는?","NAD⁺를 재생해 해당과정을 지속하기 위해","ATP를 많이 만들기 위해","CO₂를 제거하기 위해","산소를 만들기 위해","NADH → NAD⁺ 재생이 없으면 해당과정이 멈춤 → 발효의 핵심 ★"],["m","[발효] 포도당 1분자를 발효할 때 순생성되는 ATP 수는?","2분자","4분자","32분자","0분자","발효의 ATP는 해당과정의 순 2 ATP뿐(기질 수준 인산화)."],["m","[발효] 알코올 발효와 젖산 발효의 공통점은?","해당과정을 거친다","CO₂가 발생한다","O₂가 필요하다","미토콘드리아에서 일어난다","둘 다 세포질에서 해당과정 → 피루브산 환원. CO₂는 알코올 발효에서만 발생."],["p","[호흡률] 호흡 기질이 탄수화물일 때 호흡률(CO₂/O₂)은?","1.0","약 0.7","약 0.8","약 1.5","0","C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O → 6/6 = 1. 지방 ≈ 0.7, 단백질 ≈ 0.8."],["m","[호흡률] 호흡률이 약 0.7인 호흡 기질은?","지방","탄수화물","단백질","포도당","지방은 산소에 비해 C·H 비율이 높아 O₂가 많이 필요 → 호흡률 낮음."],["m","[광합성] 광합성의 명반응이 일어나는 장소는?","틸라코이드 막","스트로마","외막","미토콘드리아 기질","명반응 = 틸라코이드 막(광계, 전자 전달계, ATP 합성 효소). 탄소 고정 = 스트로마 ★"],["m","[광합성] 캘빈 회로(탄소 고정 반응)가 일어나는 장소는?","스트로마","틸라코이드 막","틸라코이드 내부","세포질","스트로마에 루비스코 등 탄소 고정 효소가 있음."],["m","[광합성] 명반응의 산물로 탄소 고정 반응에 공급되는 것은?","ATP와 NADPH","O₂와 H₂O","CO₂와 RuBP","포도당과 O₂","명반응의 ATP·NADPH가 캘빈 회로에서 CO₂를 환원하는 데 쓰임. O₂는 부산물로 방출."],["m","[광합성] 광합성에서 발생하는 O₂의 기원은?","H₂O","CO₂","포도당","RuBP","물의 광분해(2H₂O → 4H⁺ + 4e⁻ + O₂). 루벤이 ¹⁸O로 증명 ★"],["m","[광합성] 물의 광분해가 일어나는 광계는?","광계 Ⅱ","광계 Ⅰ","두 광계 모두","광계와 무관한 스트로마","광계 Ⅱ(P680)가 전자를 잃으면 물에서 전자를 보충 → O₂ 발생."],["m","[광합성] 광계 Ⅰ의 반응 중심 색소는?","P700","P680","카로티노이드","엽록소 b","광계 Ⅰ = P700, 광계 Ⅱ = P680 (흡수 파장 최대값 nm)."],["m","[광합성] 비순환적 전자 흐름에서 전자를 최종적으로 받는 물질은?","NADP⁺","O₂","NAD⁺","FAD","전자 → 페레독신 → NADP⁺ 환원 효소 → NADPH. (세포호흡 최종 수용체 O₂와 구별!) ★"],["p","[광합성] 순환적 전자 흐름에 대한 설명으로 옳은 것은?","광계 Ⅰ만 관여하며 ATP만 생성된다","O₂가 발생한다","NADPH가 생성된다","광계 Ⅱ만 관여한다","물이 분해된다","순환적 흐름: 광계 Ⅰ → 페레독신 → 시토크롬 복합체 → 다시 광계 Ⅰ. ATP만 생성, NADPH·O₂ 없음."],["m","[광합성] 명반응에서 H⁺ 농도가 가장 높아지는 곳은?","틸라코이드 내부","스트로마","세포질","외막과 내막 사이","H⁺가 틸라코이드 내부로 축적 → ATP 합성 효소를 통해 스트로마로 확산하며 ATP 생성(광인산화)."],["m","[광합성] 광합성에서 ATP가 만들어지는 방식은?","광인산화","기질 수준 인산화","산화적 인산화","탈탄산 반응","빛에너지로 형성된 H⁺ 농도 기울기 이용 → 광인산화(화학 삼투)."],["m","[캘빈 회로] CO₂를 RuBP에 고정하는 효소는?","루비스코","ATP 합성 효소","NADP⁺ 환원 효소","탈수소 효소","루비스코(RuBP 카복실화 효소) — 지구에서 가장 많은 단백질로 알려짐."],["m","[캘빈 회로] RuBP는 몇 탄소 화합물인가?","5탄소","3탄소","4탄소","6탄소","RuBP(C5) + CO₂ → 불안정한 C6 → 3PG(C3) 2분자."],["m","[캘빈 회로] CO₂가 RuBP와 결합해 처음 생성되는 안정한 물질은?","3PG(3-인산글리세르산)","G3P","포도당","옥살아세트산","RuBP + CO₂ → 3PG 2분자. 3PG가 ATP·NADPH로 환원되어 G3P가 됨."],["p","[캘빈 회로] CO₂ 3분자가 고정되어 G3P 1분자가 회로 밖으로 나갈 때 쓰이는 ATP와 NADPH 수는?","ATP 9, NADPH 6","ATP 6, NADPH 6","ATP 9, NADPH 9","ATP 6, NADPH 3","ATP 3, NADPH 6","3PG→G3P 환원에 ATP 6·NADPH 6, RuBP 재생에 ATP 3 → 총 ATP 9, NADPH 6 ★"],["m","[캘빈 회로] 포도당 1분자를 합성하는 데 필요한 CO₂ 분자 수는?","6","3","12","18","포도당 1 = CO₂ 6 고정 = ATP 18, NADPH 12."],["m","[광합성 색소] 엽록소가 주로 흡수하는 빛은?","청자색광과 적색광","녹색광","황색광","자외선","엽록소 a·b는 청자색·적색을 잘 흡수, 녹색은 반사 → 잎이 초록색."],["m","[광합성 색소] 색소의 흡수 스펙트럼과 광합성 작용 스펙트럼이 비슷하다는 것이 의미하는 것은?","흡수된 빛이 광합성에 이용된다","녹색광이 광합성에 가장 효율적이다","색소가 광합성과 무관하다","빛의 세기만 중요하다","흡수량이 많은 파장에서 광합성 속도도 높음 → 색소가 흡수한 빛을 광합성에 사용."],["m","[엥겔만] 해캄에 프리즘 빛을 비추고 호기성 세균을 넣었을 때 세균이 많이 모인 곳은?","청자색광과 적색광 부위","녹색광 부위","황색광 부위","빛이 없는 부위","O₂가 많이 발생한 곳(광합성 활발)에 호기성 세균이 모임 → 작용 스펙트럼 증명."],["m","[루벤] ¹⁸O로 표지한 H₂O를 주었을 때 ¹⁸O가 검출되는 곳은?","발생한 O₂","합성된 포도당","방출된 CO₂","RuBP","O₂는 물에서 유래함을 증명한 실험."],["m","[힐 반응] 분리한 엽록체에 전자 수용체를 넣고 빛을 비추면 CO₂ 없이도 일어나는 일은?","O₂ 발생","포도당 합성","CO₂ 고정","RuBP 증가","힐 반응: 명반응은 CO₂ 없이도 일어나고, O₂는 물에서 나온다는 근거."],["m","[DCPIP] 힐 반응 실험에서 파란색 DCPIP가 무색이 되는 이유는?","전자를 받아 환원되기 때문","산화되기 때문","CO₂와 결합하기 때문","O₂를 흡수하기 때문","DCPIP는 NADP⁺ 대신 전자를 받는 인공 전자 수용체. 환원되면 무색."],["m","[캘빈] 캘빈이 탄소 고정 경로를 밝힐 때 사용한 방법은?","¹⁴C 추적과 크로마토그래피","¹⁸O 추적","프리즘과 호기성 세균","원심 분리만 사용","클로렐라에 ¹⁴CO₂를 주고 시간별로 산물을 크로마토그래피로 분리 → 3PG가 가장 먼저 생성됨."],["m","[광합성 요인] 광합성량과 호흡량이 같아 겉보기 광합성량이 0인 빛의 세기는?","광보상점","광포화점","최적 온도","광포화량","광보상점에서 O₂ 생성 = 소비. 광포화점은 빛을 더 세게 해도 광합성이 늘지 않는 지점."],["m","[광합성 요인] 빛의 세기를 높여도 광합성 속도가 더 이상 증가하지 않는 지점은?","광포화점","광보상점","최대 호흡점","보상 CO₂ 농도","광포화점 이후엔 CO₂ 농도나 온도가 제한 요인."],["m","[광합성 요인] 총광합성량을 구하는 식은?","순광합성량 + 호흡량","순광합성량 − 호흡량","호흡량 − 순광합성량","순광합성량 × 호흡량","겉보기(순) 광합성량 = 총광합성량 − 호흡량."],["p","[비교] 세포호흡과 광합성의 공통점으로 옳은 것은?","전자 전달계와 화학 삼투로 ATP를 합성한다","최종 전자 수용체가 O₂이다","같은 세포 소기관에서 일어난다","NADPH를 전자 운반체로 사용한다","CO₂를 고정한다","둘 다 전자 전달 → H⁺ 농도 기울기 → ATP 합성 효소(화학 삼투). 호흡: NAD⁺·O₂, 광합성: NADP⁺."],["m","[비교] 세포호흡의 전자 운반체 NADH에 대응하는 광합성의 전자 운반체는?","NADPH","FADH₂","ATP","RuBP","호흡: NAD⁺/NADH, FAD/FADH₂ · 광합성: NADP⁺/NADPH."],["m","[비교] 엽록체에서 H⁺가 ATP 합성 효소를 통과하는 방향은?","틸라코이드 내부 → 스트로마","스트로마 → 틸라코이드 내부","스트로마 → 세포질","외막 → 내막","미토콘드리아(막 사이 공간 → 기질)와 짝지어 외우기 ★"],["s","[빈칸] 해당과정에서 포도당 1분자당 순생성 ATP 수는? (숫자)",["2","2분자","두개","2개"],"2 ATP (4 생성 − 2 소모)."],["s","[빈칸] 전자 전달계의 최종 전자 수용체는? (화학식 또는 이름)",["o2","산소","산소분자"],"O₂ → H₂O."],["s","[빈칸] CO₂를 RuBP에 고정하는 효소 이름은?",["루비스코","rubisco"],"루비스코(RuBisCO)."],["s","[빈칸] 효모의 알코올 발효에서 생성되는 알코올 이름은?",["에탄올","에틸알코올","ethanol"],"에탄올 + CO₂."],["s","[빈칸] 활성 부위에 기질과 비슷한 물질이 결합해 반응을 방해하는 저해제는? (○○적 저해제)",["경쟁적","경쟁적저해제","경쟁"],"경쟁적 저해제 — 기질 농도를 높이면 극복."],["s","[빈칸] 광계 Ⅱ의 반응 중심 색소 이름은? (영문+숫자)",["p680"],"P680 (광계 Ⅰ은 P700)."],["s","[빈칸] TCA 회로에서 아세틸기와 결합하는 C4 물질은?",["옥살아세트산","옥살로아세트산","oaa"],"옥살아세트산 → 시트르산(C6)."],["s","[빈칸] 명반응에서 ATP가 생성되는 인산화 방식은? (○인산화)",["광인산화","광"],"광인산화. 호흡은 산화적 인산화 + 기질 수준 인산화."]],"hard":[["p","[효소 그래프] 효소가 있을 때와 없을 때의 반응 경로 에너지 그래프에 대한 설명으로 옳은 것만 고르면?\nㄱ. 효소는 활성화 에너지를 낮춘다.\nㄴ. 효소가 있으면 반응열이 작아진다.\nㄷ. 효소는 반응의 평형 상태를 바꾸지 않는다.","ㄱ, ㄷ","ㄴ","ㄴ, ㄷ","ㄷ","ㄱ, ㄴ","ㄴ: 반응열(반응물·생성물 에너지 차)은 효소와 무관. 효소는 활성화 에너지만 낮추고, 정반응·역반응을 모두 빠르게 해 평형 자체는 그대로 ★"],["p","[효소 저해] 효소 X의 반응 속도를 기질 농도에 따라 측정했다. 저해제 A를 넣으면 기질 농도가 낮을 땐 속도가 크게 줄지만, 기질 농도가 매우 높으면 A가 없을 때와 최대 속도가 같아졌다. 옳은 것만 고르면?\nㄱ. A는 경쟁적 저해제이다.\nㄴ. A는 X의 활성 부위에 결합한다.\nㄷ. A가 있으면 최대 반응 속도의 절반에 도달하는 기질 농도가 높아진다.","ㄱ, ㄴ, ㄷ","ㄱ","ㄷ","ㄴ","ㄱ, ㄷ","최대 속도 동일 + 고농도 기질에서 극복 → 경쟁적 저해. 같은 속도를 내려면 기질이 더 필요 → Km(½Vmax 기질 농도) 증가 ★"],["p","[효소 저해] 저해제 B가 있을 때 기질 농도를 아무리 높여도 최대 반응 속도가 B가 없을 때보다 낮았다. 옳은 것만 고르면?\nㄱ. B는 비경쟁적 저해제이다.\nㄴ. B는 기질과 활성 부위를 두고 경쟁한다.\nㄷ. B가 결합하면 활성 부위의 구조가 변할 수 있다.","ㄱ, ㄷ","ㄴ","ㄱ","ㄱ, ㄴ, ㄷ","ㄷ","최대 속도 감소 = 비경쟁적 저해. 활성 부위가 아닌 다른 자리에 결합해 활성 부위 입체 구조를 바꿈 → ㄴ 틀림."],["p","[효소 조절] 대사 경로 A→B→C→D에서 효소 1(A→B)이 최종 산물 D에 의해 저해된다. 옳은 것만 고르면?\nㄱ. D가 많아지면 B의 생성이 줄어든다.\nㄴ. 이는 음성 피드백에 해당한다.\nㄷ. D는 효소 1의 기질이다.","ㄱ, ㄴ","ㄱ, ㄷ","ㄱ, ㄴ, ㄷ","ㄱ","ㄷ","최종 산물에 의한 피드백 저해(음성 피드백). D는 기질이 아니라 저해 물질 → ㄷ 틀림."],["p","[효소 실험] 같은 양의 과산화 수소수에 생간 조각을 넣었더니 기포가 많이 발생했고, 삶은 간 조각을 넣은 시험관은 기포가 거의 없었다. 이 결과의 가장 적절한 해석은?","간의 카탈레이스가 열에 의해 변성되었다","삶은 간은 기질이 없기 때문이다","카탈레이스는 열에 강하다","기포는 CO₂이다","삶으면 활성화 에너지가 낮아진다","카탈레이스: 2H₂O₂ → 2H₂O + O₂(기포는 O₂). 삶으면 단백질 변성 → 활성 소실."],["p","[효소 그래프] 효소 반응에서 반응이 끝날 때까지 생성물의 총량을 늘리는 방법은?","기질의 양을 늘린다","효소의 양을 늘린다","최적 온도로 맞춘다","최적 pH로 맞춘다","보조 인자를 추가한다","효소·온도·pH는 '속도'만 바꿈. 생성물 총량은 기질의 양으로 결정 ★ (자주 나오는 함정)"],["p","[보조 인자] 효소 X는 금속 이온 M이 없으면 활성이 없다. 옳은 것만 고르면?\nㄱ. M은 보조 인자이다.\nㄴ. M이 결합하지 않은 X는 주효소이다.\nㄷ. M은 반응 후 소모되어 없어진다.","ㄱ, ㄴ","ㄴ","ㄴ, ㄷ","ㄱ","ㄱ, ㄴ, ㄷ","주효소 + 보조 인자(M) = 전효소. 보조 인자도 효소처럼 반응 후 재사용됨 → ㄷ 틀림."],["p","[세포호흡] 포도당 1분자가 산소호흡으로 분해될 때에 대한 설명으로 옳은 것만 고르면?\nㄱ. 기질 수준 인산화로 생성되는 ATP는 4분자이다.\nㄴ. FADH₂는 TCA 회로에서만 생성된다.\nㄷ. CO₂는 해당과정에서 2분자 생성된다.","ㄱ, ㄴ","ㄴ","ㄱ, ㄷ","ㄱ, ㄴ, ㄷ","ㄴ, ㄷ","기질 수준 인산화: 해당과정 4(소모 2 별도) + TCA 2 = 4. FADH₂ 2는 TCA(석신산→푸마르산)에서만. 해당과정은 CO₂ 없음 → ㄷ 틀림."],["p","[세포호흡 계산] 피루브산 2분자가 미토콘드리아에서 완전 분해될 때(전자 전달 포함) 생성되는 ATP의 최대 수는? (NADH 2.5, FADH₂ 1.5 기준)","25","28","30","32","20","피루브산 1분자: NADH 4(산화 1 + TCA 3), FADH₂ 1, ATP 1 → 4×2.5+1.5+1 = 12.5 → 2분자 = 25. 포도당 전체 32에서 해당과정분(2 ATP + NADH 2×2.5=5) 7을 뺀 값과 같음 ★"],["p","[세포호흡 계산] 해당과정의 NADH까지 포함해 포도당 1분자가 만드는 ATP 중 산화적 인산화로 만들어지는 양은?","28","32","26","30","34","NADH 10×2.5 = 25 + FADH₂ 2×1.5 = 3 → 28. 여기에 기질 수준 4를 더하면 32."],["p","[저해제] 미토콘드리아에 사이안화물(CN⁻)을 처리했다. 옳은 것만 고르면?\nㄱ. O₂ 소비량이 감소한다.\nㄴ. 막 사이 공간의 H⁺ 농도가 증가한다.\nㄷ. 해당과정은 일시적으로 계속 일어날 수 있다.","ㄱ, ㄷ","ㄴ","ㄱ, ㄴ","ㄴ, ㄷ","ㄷ","사이안화물은 시토크롬 산화 효소를 저해 → 전자가 O₂로 못 감 → O₂ 소비 ↓, H⁺ 펌프 정지로 막 사이 공간 H⁺ ↓. 세포질의 해당과정은 진행 가능(발효)."],["p","[저해제] 짝풀림제(DNP)는 내막을 통해 H⁺를 새게 만든다. DNP 처리 시 옳은 것만 고르면?\nㄱ. ATP 합성량이 감소한다.\nㄴ. O₂ 소비량이 감소한다.\nㄷ. 방출되는 에너지 중 열로 손실되는 비율이 증가한다.","ㄱ, ㄷ","ㄱ, ㄴ, ㄷ","ㄱ","ㄷ","ㄴ","H⁺ 기울기가 사라져 ATP 합성 ↓, 그러나 전자 전달은 계속(오히려 빨라짐) → O₂ 소비는 유지·증가 → ㄴ 틀림. 에너지가 열로 방출 ★"],["p","[저해제] ATP 합성 효소를 저해하는 올리고마이신을 처리한 직후~일정 시간 후 변화로 옳은 것만 고르면?\nㄱ. ATP 합성량이 감소한다.\nㄴ. 막 사이 공간의 H⁺ 농도가 처리 전보다 높아진다.\nㄷ. 시간이 지나면 O₂ 소비량도 감소한다.","ㄱ, ㄴ, ㄷ","ㄴ","ㄷ","ㄱ","ㄴ, ㄷ","H⁺가 ATP 합성 효소로 못 돌아옴 → 막 사이 공간 H⁺ 축적 → 기울기가 너무 커져 H⁺ 펌핑이 어려워짐 → 전자 전달·O₂ 소비도 감소."],["p","[화학 삼투] 미토콘드리아 내막에 대한 설명으로 옳은 것만 고르면?\nㄱ. 전자 전달 효소 복합체가 있다.\nㄴ. H⁺에 대한 투과성이 매우 높다.\nㄷ. 막 사이 공간의 pH는 기질보다 낮다.","ㄱ, ㄷ","ㄴ","ㄱ, ㄴ","ㄱ, ㄴ, ㄷ","ㄷ","내막은 H⁺를 거의 통과시키지 않아야 기울기 유지 → ㄴ 틀림. 막 사이 공간 H⁺ 많음 → pH 낮음."],["p","[실험] 분리한 미토콘드리아를 pH 7 용액에서 꺼내 pH 4 용액에 잠깐 넣은 뒤(기질을 산성화), pH 8 용액으로 옮겼더니 기질 없이도 ATP가 합성되었다. 이 실험이 지지하는 것은?","H⁺ 농도 기울기가 ATP 합성의 에너지원이다","O₂가 ATP 합성에 꼭 필요하다","NADH가 직접 ATP를 만든다","해당과정이 미토콘드리아에서 일어난다","ATP 합성은 기질 수준 인산화이다","외부 pH를 높여 기질(산성)→외부로 H⁺ 기울기를 인위적으로 만들자 ATP 합성 → 화학 삼투 이론 지지(재건 실험 원리)."],["p","[발효] 효모를 산소가 없는 조건에서 포도당과 배양했다. 옳은 것만 고르면?\nㄱ. NADH가 산화되어 NAD⁺가 재생된다.\nㄴ. 생성되는 CO₂는 피루브산 산화(미토콘드리아)에서 나온다.\nㄷ. 포도당 1분자당 순생성 ATP는 2분자이다.","ㄱ, ㄷ","ㄷ","ㄴ, ㄷ","ㄱ","ㄱ, ㄴ, ㄷ","알코올 발효의 CO₂는 세포질에서 피루브산 → 아세트알데하이드 탈탄산으로 발생(미토콘드리아 아님) → ㄴ 틀림."],["p","[발효 vs 호흡] 같은 양의 ATP를 얻으려 할 때, 산소호흡 대비 발효가 소모하는 포도당 양은? (호흡 32, 발효 2 ATP 기준)","16배","2배","4배","8배","32배","32 ÷ 2 = 16배. 그래서 무산소 상태 근육은 포도당 소모가 빠름."],["p","[호흡률] 어떤 생물의 호흡에서 O₂ 소비량 10 mL, CO₂ 방출량 7 mL였다. 주된 호흡 기질은?","지방","탄수화물","단백질","포도당과 과당","녹말","호흡률 = 7/10 = 0.7 → 지방. 탄수화물 1.0, 단백질 약 0.8."],["p","[호흡률 실험] KOH 용액을 넣은 호흡계에서 발아 콩의 호흡을 측정했다. 옳은 것만 고르면?\nㄱ. KOH는 방출된 CO₂를 흡수한다.\nㄴ. KOH를 넣은 장치의 잉크 이동 거리는 O₂ 소비량을 나타낸다.\nㄷ. KOH 대신 물을 넣은 장치의 이동 거리는 (O₂ 소비량 − CO₂ 방출량)이다.","ㄱ, ㄴ, ㄷ","ㄱ, ㄷ","ㄱ","ㄴ, ㄷ","ㄷ","KOH 장치 = O₂ 소비량, 물 장치 = O₂ − CO₂. 두 값으로 CO₂ 방출량을 구해 호흡률 계산 ★"],["p","[명반응] 광계 Ⅱ에서 시작되는 비순환적 전자 흐름에 대한 설명으로 옳은 것만 고르면?\nㄱ. 물의 광분해로 O₂가 발생한다.\nㄴ. 전자는 최종적으로 NADP⁺에 전달된다.\nㄷ. ATP는 생성되지 않는다.","ㄱ, ㄴ","ㄴ","ㄱ","ㄱ, ㄴ, ㄷ","ㄴ, ㄷ","비순환적 흐름: O₂, ATP, NADPH 모두 생성. 전자 전달 중 H⁺가 틸라코이드 내부로 이동 → 광인산화 → ㄷ 틀림."],["p","[명반응] 순환적 전자 흐름에 대한 설명으로 옳은 것만 고르면?\nㄱ. 광계 Ⅰ만 관여한다.\nㄴ. O₂가 발생하지 않는다.\nㄷ. NADPH가 생성된다.","ㄱ, ㄴ","ㄷ","ㄱ","ㄱ, ㄴ, ㄷ","ㄴ, ㄷ","순환적 흐름은 ATP만 생성. 캘빈 회로가 ATP:NADPH = 3:2로 ATP를 더 필요로 해서 부족분 보충."],["p","[캘빈 회로 변화] 광합성 중인 식물에서 빛을 갑자기 차단했다. 직후 엽록체 내 농도 변화로 옳은 것은?","RuBP 감소, 3PG 증가","RuBP 증가, 3PG 감소","RuBP 증가, 3PG 증가","RuBP 감소, 3PG 감소","둘 다 변화 없음","빛 차단 → ATP·NADPH 부족 → 3PG→G3P 환원 정지(3PG 쌓임), RuBP 재생 정지. CO₂ 고정은 잠시 계속 → RuBP 소모 ★"],["p","[캘빈 회로 변화] 빛은 충분한데 CO₂ 농도를 갑자기 낮췄다. 직후 농도 변화로 옳은 것은?","RuBP 증가, 3PG 감소","RuBP 감소, 3PG 증가","RuBP 감소, 3PG 감소","RuBP 증가, 3PG 증가","둘 다 변화 없음","CO₂ 부족 → RuBP가 고정에 쓰이지 못해 쌓이고, 3PG는 새로 안 생기는데 계속 환원되어 감소 ★"],["p","[광합성 실험] 엽록체 현탁액에 DCPIP를 넣고 빛을 비췄더니 파란색이 사라지고 O₂가 발생했다. CO₂는 공급하지 않았다. 옳은 것만 고르면?\nㄱ. DCPIP는 전자를 받아 환원되었다.\nㄴ. 발생한 O₂는 물에서 유래한다.\nㄷ. 이 과정에서 포도당이 대량 합성되었다.","ㄱ, ㄴ","ㄱ, ㄷ","ㄷ","ㄱ","ㄴ, ㄷ","힐 반응. CO₂가 없어 캘빈 회로(포도당 합성)는 일어나지 않음 → ㄷ 틀림."],["p","[광합성 실험] 루벤의 실험에 대한 설명으로 옳은 것만 고르면?\nㄱ. H₂¹⁸O를 준 클로렐라에서 ¹⁸O₂가 발생했다.\nㄴ. C¹⁸O₂를 준 클로렐라에서도 ¹⁸O₂가 발생했다.\nㄷ. 광합성의 O₂가 물에서 유래함을 밝혔다.","ㄱ, ㄷ","ㄷ","ㄱ","ㄱ, ㄴ, ㄷ","ㄴ","C¹⁸O₂를 주면 O₂에는 ¹⁸O가 없음(포도당·물로 감) → ㄴ 틀림."],["p","[엽록체 pH 실험] 틸라코이드를 pH 4 용액에 담가 내부를 산성화한 뒤, 어둠 속에서 ADP·Pi가 든 pH 8 용액으로 옮겼더니 ATP가 생성되었다. 옳은 것만 고르면?\nㄱ. 빛 없이도 H⁺ 농도 기울기만으로 ATP가 합성될 수 있다.\nㄴ. H⁺는 틸라코이드 내부에서 스트로마 쪽으로 확산했다.\nㄷ. 이 ATP는 기질 수준 인산화로 만들어졌다.","ㄱ, ㄴ","ㄱ, ㄷ","ㄱ","ㄱ, ㄴ, ㄷ","ㄴ, ㄷ","야겐도르프 실험 원리 → 화학 삼투 지지. 광인산화(화학 삼투)이지 기질 수준 인산화가 아님 → ㄷ 틀림."],["p","[광합성 요인] 빛의 세기에 따른 O₂ 방출량 그래프에서 옳은 것만 고르면?\nㄱ. 빛이 없을 때 O₂ 방출량은 음수(흡수)이다.\nㄴ. 광보상점에서 총광합성량은 0이다.\nㄷ. 광포화점 이후 CO₂ 농도를 높이면 광합성 속도가 증가할 수 있다.","ㄱ, ㄷ","ㄴ, ㄷ","ㄱ, ㄴ, ㄷ","ㄱ","ㄴ","광보상점: 총광합성량 = 호흡량(0 아님), 순광합성량이 0 → ㄴ 틀림 ★ (단골 함정)"],["p","[양지·음지] 음지 식물이 양지 식물에 비해 갖는 특징으로 옳은 것은?","광보상점과 광포화점이 모두 낮다","광보상점과 광포화점이 모두 높다","광보상점은 높고 광포화점은 낮다","호흡량이 더 많다","최대 광합성량이 더 많다","음지 식물은 호흡량이 적어 약한 빛에서도 순광합성 가능 → 보상점·포화점 모두 낮음."],["p","[색소 분리] 시금치 잎 색소를 종이 크로마토그래피로 분리했다. 옳은 것만 고르면?\nㄱ. 전개율(Rf)은 색소마다 다르다.\nㄴ. 카로틴이 가장 멀리 이동한다.\nㄷ. 엽록소 a와 b는 같은 위치에 나타난다.","ㄱ, ㄴ","ㄱ, ㄷ","ㄷ","ㄴ, ㄷ","ㄴ","전개액에 잘 녹는 카로틴(주황)이 가장 멀리, 그다음 잔토필(노랑) → 엽록소 a(청록) → 엽록소 b(황록). a와 b는 분리됨 → ㄷ 틀림."],["p","[비교] 미토콘드리아와 엽록체의 화학 삼투를 비교한 것으로 옳은 것만 고르면?\nㄱ. 두 곳 모두 전자 전달 과정에서 H⁺를 능동 수송한다.\nㄴ. 미토콘드리아는 막 사이 공간, 엽록체는 틸라코이드 내부의 H⁺ 농도가 높다.\nㄷ. 두 곳 모두 최종 전자 수용체는 O₂이다.","ㄱ, ㄴ","ㄱ, ㄷ","ㄱ","ㄷ","ㄴ","엽록체(비순환적)의 최종 전자 수용체는 NADP⁺ → ㄷ 틀림 ★"],["p","[비교] 세포호흡과 광합성에서 물(H₂O)에 대한 설명으로 옳은 것만 고르면?\nㄱ. 세포호흡의 전자 전달계에서 H₂O가 생성된다.\nㄴ. 광합성의 명반응에서 H₂O가 분해된다.\nㄷ. 광합성에서 생성된 O₂의 산소는 CO₂에서 온다.","ㄱ, ㄴ","ㄱ, ㄷ","ㄴ","ㄱ, ㄴ, ㄷ","ㄴ, ㄷ","광합성 O₂는 물에서 유래(루벤) → ㄷ 틀림."],["p","[캘빈 회로 계산] CO₂ 12분자가 캘빈 회로에서 고정될 때 소모되는 NADPH 수는?","24","12","18","36","48","CO₂ 1분자당 NADPH 2, ATP 3 → 12 × 2 = 24 (ATP는 36)."],["p","[세포호흡 계산] 포도당 3분자가 완전히 산소호흡할 때 생성되는 CO₂와 필요한 O₂는?","CO₂ 18, O₂ 18","CO₂ 6, O₂ 6","CO₂ 18, O₂ 6","CO₂ 12, O₂ 18","CO₂ 9, O₂ 9","C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. ×3 → 18, 18."],["p","[발효·호흡] 산소가 부족한 근육 세포에 대한 설명으로 옳은 것만 고르면?\nㄱ. 피루브산이 젖산으로 전환된다.\nㄴ. 이 과정에서 CO₂가 발생한다.\nㄷ. NADH가 NAD⁺로 산화된다.","ㄱ, ㄷ","ㄱ, ㄴ","ㄱ","ㄴ","ㄴ, ㄷ","젖산 발효는 CO₂ 발생 없음 → ㄴ 틀림. 피루브산이 NADH의 전자를 받아 젖산이 됨."],["p","[효소·온도] 최적 온도가 37℃인 효소에 대해 옳은 것만 고르면?\nㄱ. 10℃에서 반응 속도가 느린 것은 분자 운동이 느리기 때문이다.\nㄴ. 10℃에서 37℃로 올리면 활성이 회복될 수 있다.\nㄷ. 70℃에서 처리 후 37℃로 낮추면 활성이 다시 최대가 된다.","ㄱ, ㄴ","ㄱ, ㄴ, ㄷ","ㄱ","ㄷ","ㄱ, ㄷ","저온은 일시적 활성 저하(가역), 고온 변성은 대부분 비가역 → ㄷ 틀림."],["p","[전자 전달] 전자 전달계에서 NADH가 전달한 전자 1쌍이 O₂에 도달할 때 일어나는 일로 옳은 것은?","전자의 에너지 준위가 점점 낮아진다","전자의 에너지 준위가 점점 높아진다","CO₂가 생성된다","ATP가 기질 수준 인산화로 생성된다","NADP⁺가 환원된다","전자는 전기 음성도가 큰 O₂ 쪽으로 이동하며 에너지를 단계적으로 방출 → 그 에너지로 H⁺ 펌핑."],["p","[광계] 광계 Ⅱ에서 들뜬 전자가 빠져나간 P680⁺의 전자를 보충하는 것은?","물","NADPH","광계 Ⅰ","페레독신","CO₂","물의 광분해로 나온 전자가 P680⁺를 채움 → O₂·H⁺ 발생. 광계 Ⅰ(P700⁺)의 전자는 광계 Ⅱ에서 온 전자가 보충."],["s","[계산] 포도당 1분자를 합성하는 캘빈 회로에서 소모되는 ATP 수는? (숫자)",["18","18개","18분자"],"CO₂ 6 × ATP 3 = 18 (NADPH 12)."],["s","[계산] 포도당 1분자 산소호흡에서 FADH₂ 생성 수는? (숫자)",["2","2개","2분자"],"TCA 회로 1회전당 1 × 2회전 = 2."],["s","[저해] 내막의 H⁺ 기울기를 없애 ATP 합성을 막지만 O₂ 소비는 계속되게 하는 물질을 통틀어 부르는 말은? (○○○제)",["짝풀림제","짝풀림","탈공역제","dnp"],"짝풀림제(예: DNP). 에너지가 열로 방출."],["s","[실험] 광합성의 O₂가 물에서 온다는 것을 ¹⁸O로 증명한 과학자는?",["루벤","ruben"],"루벤 (1941, 클로렐라 + H₂¹⁸O)."],["s","[실험] 해캄과 호기성 세균으로 광합성 작용 스펙트럼을 밝힌 과학자는?",["엥겔만","engelmann"],"엥겔만 — 청자색·적색 부위에 세균이 몰림."]]};
+const TH={basic:'빈출 🧬',hard:'고난이도 🔥'};
+
+const COL=['#ff3b4e','#3d8bff','#f5c431','#22c77e','#b45cff','#ff8a1f','#1fd6d6','#ff5fb4'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=id=>document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+const PFX='dpquiz-bio-';
+let peer=null,conn=null,conns={},code='',isHost=false,G=null,view=null,lobby=[],myId='',myNm='',t0=0,lastS=-1,ht=null,hostDL=0,nQ=10,th='basic',myA=-1,wake=null;
+
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let QS=null,QK='';
+function qs(g){const k=g.sd+'/'+g.n+'/'+g.th;if(k!==QK){const r=rng(g.sd),sh=a=>{for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  const bank=B[g.th]||B.basic;
+  const ids=Array.isArray(g.ids)?g.ids.filter(i=>Number.isInteger(i)&&bank[i]):sh(bank.map((_,i)=>i)).slice(0,g.n);
+  QS=ids.map(i=>{const x=bank[i];
+    if(x[0]==='p'){const o=sh([0,1,2,3,4]);const KO=['ㄱ','ㄴ','ㄷ','ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'];if(o.every(k=>KO.includes(x[k+2])))o.sort((p,q)=>KO.indexOf(x[p+2])-KO.indexOf(x[q+2]));return{t:'mc',q:x[1],o:o.map(k=>x[k+2]),a:o.indexOf(0),e:x[7]}}
+    if(x[0]==='m'){const o=sh([0,1,2,3]);return{t:'mc',q:x[1],o:o.map(k=>x[k+2]),a:o.indexOf(0),e:x[6]}}
+    return{t:'sa',q:x[1],a:x[2][0],ok:x[2].map(nz),e:x[3]}});
+  QK=k}return QS}
+const nz=t=>String(t).toLowerCase().replace(/[\s.\-·'"!?,()~]/g,'');
+const right=(q,k)=>q.t==='mc'?k===q.a:(typeof k==='string'&&k!==''&&q.ok.includes(nz(k)));
+let ac=null;
+function tone(f,d=.12,t='square',v=.06){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}};
+async function keepAwake(){try{if('wakeLock'in navigator&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&code){keepAwake();if(isHost&&(!peer||peer.destroyed||peer.disconnected))rehost()}});
+setInterval(()=>{if(isHost&&code&&document.visibilityState==='visible'&&(!peer||peer.destroyed||peer.disconnected))rehost()},4000);
+
+try{$('nick').value=localStorage.getItem('dpq-nick')||''}catch(e){}
+const urlCode=()=>{const m=(location.hash||'').slice(1).toUpperCase();return /^[A-Z]{4}$/.test(m)?m:''};
+if(urlCode()){$('code').value=urlCode();$('conn').textContent=`초대받은 방: ${urlCode()} · 닉네임 쓰고 입장을 누르세요`}
+const err=(t,id='err')=>{$(id).textContent=t};
+if(!window.Peer&&!document.querySelector('script[src*=mqtt]'))$('conn').textContent='연결 모듈을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.';
+
+const ICE={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'turn:eu-0.turn.peerjs.com:3478',username:'peerjs',credential:'peerjsp'},{urls:'turn:us-0.turn.peerjs.com:3478',username:'peerjs',credential:'peerjsp'}]}};
+const rc=()=>{let s='';for(let i=0;i<4;i++)s+='ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0];return s};
+function getNick(){const n=$('nick').value.trim().slice(0,10);if(!n){err('닉네임을 입력하세요');return''}try{localStorage.setItem('dpq-nick',n)}catch(e){}return n}
+
+/* ===== 방 만들기 (방장) ===== */
+function create(tries=0){
+  if(!window.Peer)return;
+  myNm=getNick();if(!myNm)return;
+  err('방 만드는 중…');
+  const c=rc();
+  const p=new Peer(PFX+c.toLowerCase(),ICE);
+  p.on('open',id=>{peer=p;code=c;isHost=true;myId=id;lobby=[{id,nm:myNm}];conns={};G={ph:'lobby',s:0,n:nQ,th};
+    setHash(c);err('');$('wcode').textContent=c;keepAwake();hostRelay(c);pub();});
+  p.on('connection',onGuest);
+  p.on('error',e=>{if(e.type==='unavailable-id'&&tries<5){p.destroy();create(tries+1)}else if(!peer&&!code){if(window.mqtt){killPeer(p);code=c;isHost=true;myId='h'+Math.random().toString(36).slice(2,10);lobby=[{id:myId,nm:myNm}];conns={};G={ph:'lobby',s:0,n:nQ,th};setHash(c);err('');$('wcode').textContent=c;keepAwake();hostRelay(c);pub()}else err('방을 만들지 못했어요. 잠시 후 다시 시도하세요')}});
+  p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
+}
+let rhB=false;function rehost(n=0){if(!isHost||!code||(rhB&&n===0))return;rhB=true;const c=code;killPeer(peer);const p=new Peer(PFX+c.toLowerCase(),ICE);peer=p;
+  p.on('open',()=>{rhB=false;err('');pub()});p.on('connection',onGuest);
+  p.on('error',e=>{if(peer!==p)return;if(e.type==='unavailable-id'&&n<20){setTimeout(()=>{if(peer===p&&code===c)rehost(n+1)},2000)}else if(!p.open){rhB=false}});
+  p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});}
+function onGuest(c){
+  c.on('data',d=>{
+    if(!d||typeof d!=='object')return;
+    if(d.t==='hello'){
+      const nm=String(d.nm||'').trim().slice(0,10)||'손님';
+      conns[c.peer]=c;
+      if(G&&G.seats&&G.ph!=='lobby'){ /* 게임 중 재접속: 같은 닉네임 자리 되찾기 */
+        const i=G.seats.findIndex(s=>s.nm===nm&&!conns[s.p]);
+        if(i>=0){G.seats[i].p=c.peer}
+      }
+      lobby=lobby.filter(x=>x.id!==c.peer&&x.nm!==nm||x.id===myId);
+      if(!lobby.some(x=>x.id===c.peer))lobby.push({id:c.peer,nm});
+      pub();
+    }else if(d.t==='a')guestIn(c.peer,'a',d.s,d.k);
+    else if(d.t==='emo'&&Number.isInteger(d.e)&&d.e>=0&&d.e<EMO.length){const now=Date.now();if((lastEmo[c.peer]||0)+700>now)return;lastEmo[c.peer]=now;relayEmo(c.peer,d.e)}
+  });
+  const gone=()=>{delete conns[c.peer];lobby=lobby.filter(x=>x.id!==c.peer);pub()};
+  c.on('close',gone);c.on('error',gone);
+}
+function guestIn(pid,t,s,k){
+  if(!G||!G.seats||s!==G.s)return;
+  const i=G.seats.findIndex(x=>x.p===pid);if(i<0)return;
+  if(!((Number.isInteger(k)&&k>=0&&k<5)||(typeof k==='string'&&k.trim()&&k.length<=30)))return;
+  if(typeof k==='string')k=k.trim().slice(0,20);
+  input(i,t,k);
+}
+function pub(){
+  view=G;
+  const msg=JSON.stringify({t:'st',g:G,lobby:lobby.map(x=>({id:x.id,nm:x.nm})),host:myId});
+  for(const id in conns){try{conns[id].open&&conns[id].send(msg)}catch(e){}}
+  render();
+}
+
+/* ===== 중계(MQTT) 우회: 직접 연결이 안 될 때 ===== */
+const BRK=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const RT=c=>'dpq-sv/'+PFX+c.toLowerCase();
+function mkVC(id,cl,T,pre){return{peer:id,open:true,cl,last:Date.now(),_h:{},on(e,f){(this._h[e]=this._h[e]||[]).push(f)},emit(e,a){(this._h[e]||[]).slice().forEach(f=>{try{f(a)}catch(x){}})},send(m){try{this.cl&&this.cl.publish(pre?T+'/h':T+'/g/'+id,pre?JSON.stringify({f:id,d:m}):(typeof m==='string'?m:JSON.stringify(m)))}catch(e){}},close(){this.open=false}}}
+let HREL=[],HVC={};
+function hostRelEnd(){HREL.forEach(x=>{try{x.end(true)}catch(e){}});HREL=[];HVC={}}
+function hostRelay(c){hostRelEnd();if(!window.mqtt){setTimeout(()=>{if(isHost&&code===c&&!HREL.length)hostRelay(c)},2500);return}const T=RT(c);
+ BRK.forEach(u=>{let cl;try{cl=mqtt.connect(u,{clientId:'h'+Math.random().toString(36).slice(2,10),clean:true,connectTimeout:8000,reconnectPeriod:3000,keepalive:30})}catch(e){return}
+  cl.on('connect',()=>cl.subscribe(T+'/h',{qos:0}));cl.on('error',()=>{});
+  cl.on('message',(tp,pl)=>{if(!isHost||code!==c)return;let m;try{m=JSON.parse(pl.toString())}catch(e){return}
+   if(!m||typeof m.f!=='string'||!/^r[a-z0-9]{4,14}$/.test(m.f)||!m.d||typeof m.d!=='object')return;
+   let vc=HVC[m.f];
+   if(!vc||!vc.open){if(m.d.t!=='hello')return;vc=mkVC(m.f,cl,T,false);HVC[m.f]=vc;onGuest(vc)}
+   vc.cl=cl;vc.last=Date.now();
+   if(m.d.t==='ping'){vc.send({t:'pong'});return}
+   vc.emit('data',m.d)});
+  HREL.push(cl)});
+ const sw=setInterval(()=>{for(const k in HVC){const v=HVC[k];if(v.open&&Date.now()-v.last>25000){v.open=false;delete HVC[k];v.emit('close')}}},5000);
+ HREL.push({end:()=>clearInterval(sw)});
+}
+let REL=null;
+function relEnd(){if(REL){const x=REL;REL=null;try{x.end()}catch(e){}}}
+function relayJoin(c,cb){
+ if(!window.mqtt){cb.fail();return}
+ const rid='r'+Math.random().toString(36).slice(2,12),T=RT(c);let bi=0,cl=null,ok=false,dead=false,last=0,pi=null;
+ const vc=mkVC(rid,null,T,true);
+ const end=()=>{dead=true;clearInterval(pi);vc.open=false;try{cl&&cl.end(true)}catch(e){}};
+ REL={end};
+ const tryB=()=>{if(dead)return;if(bi>=BRK.length){end();cb.fail();return}
+  const u=BRK[bi++];const my=mqtt.connect(u,{clientId:rid+bi,clean:true,connectTimeout:6000,reconnectPeriod:0,keepalive:30});cl=my;vc.cl=my;
+  const tt=setTimeout(()=>{if(!ok&&!dead){try{my.end(true)}catch(e){}tryB()}},8000);
+  my.on('connect',()=>{my.subscribe(T+'/g/'+rid,{qos:0},()=>{vc.send({t:'hello',nm:myNm});setTimeout(()=>{if(!ok&&!dead)vc.send({t:'hello',nm:myNm})},2500)})});
+  my.on('error',()=>{});
+  my.on('message',(tp,pl)=>{if(dead||cl!==my)return;let m;try{m=JSON.parse(pl.toString())}catch(e){return}last=Date.now();
+   if(!ok){ok=true;clearTimeout(tt);my.options.reconnectPeriod=2000;pi=setInterval(()=>{if(dead)return;vc.send({t:'ping'});if(Date.now()-last>25000){end();vc.emit('close')}},5000);cb.ok(vc,rid)}
+   vc.emit('data',m)});
+ };
+ tryB();
+}
+function gData(d){let m=d;if(typeof m==='string'){try{m=JSON.parse(m)}catch(e){return}}if(m&&m.t==='st'){view=m.g;lobby=Array.isArray(m.lobby)?m.lobby:[];render()}else if(m&&m.t==='emo'&&typeof m.p==='string'&&m.p!==myId&&Number.isInteger(m.e))showEmo(m.p,m.e)}
+
+/* ===== 입장 (손님) ===== */
+function join(c){
+  if(!window.Peer&&!window.mqtt)return;
+  myNm=getNick();if(!myNm)return;
+  if(!/^[A-Z]{4}$/.test(c))return err('코드 4글자를 입력하세요');
+  err('입장 중…');
+  if(peer){killPeer(peer);peer=null}relEnd();
+  let done=false,pf=!window.Peer,rf=false,rs=false,p=null,msg='연결에 실패했어요. 다시 시도해 주세요';
+  const giveUp=()=>{if(done||!(pf&&rf))return;done=true;clearTimeout(to);if(rj>0)autoRe(c);else err(msg)};
+  const to=setTimeout(()=>{if(done)return;pf=rf=true;killPeer(p);relEnd();msg='연결이 오래 걸려요. 네트워크(와이파이↔데이터)를 바꾸거나 잠시 후 다시 시도해 주세요';giveUp()},26000);
+  const win=(cn,pp,id)=>{clearTimeout(to);done=true;rj=0;peer=pp;conn=cn;code=c;isHost=false;myId=id;setHash(c);err('');$('wcode').textContent=c;keepAwake()};
+  const startRelay=()=>{if(rs||done)return;rs=true;if(!done)err('입장 중… (우회 연결 시도)');
+    relayJoin(c,{ok:(vc,rid)=>{if(done){relEnd();return}killPeer(p);win(vc,null,rid);vc.on('data',gData);vc.on('close',lost)},fail:()=>{rf=true;giveUp()}})};
+  if(window.Peer){
+    p=new Peer(ICE);
+    p.on('open',id=>{
+      const cn=p.connect(PFX+c.toLowerCase(),{reliable:true});
+      cn.on('open',()=>{if(done){try{cn.close()}catch(e){}return}relEnd();win(cn,p,id);cn.send({t:'hello',nm:myNm})});
+      cn.on('data',gData);
+      cn.on('close',()=>{if(conn===cn)lost()});
+    });
+    p.on('error',e=>{if(done)return;pf=true;if(e.type==='peer-unavailable')msg='방을 찾을 수 없어요. 코드를 확인하거나, 방장이 카톡 등 다른 앱으로 나가 있으면 방장이 사이트로 돌아온 뒤 다시 입장해 주세요';startRelay();giveUp()});
+  }
+  setTimeout(startRelay,window.Peer?5000:0);
+}
+let rj=0;function lost(){if(!code||isHost)return;const c=code;cleanup();$('code').value=c;show('intro');autoRe(c)}
+function autoRe(c){if(rj>=10){rj=0;err('방장과 연결이 끊겼어요. 방장이 사이트 화면으로 돌아오면 입장을 다시 눌러 주세요');return}rj++;err('방장과 연결이 끊겨 다시 연결하는 중… ('+rj+'/10)');setTimeout(()=>{if(!code)join(c)},3000)}
+function killPeer(x){try{if(x){x.removeAllListeners&&x.removeAllListeners('disconnected');x.destroy()}}catch(e){}}
+function cleanup(){clearTimeout(ht);relEnd();hostRelEnd();killPeer(peer);peer=null;conn=null;conns={};code='';G=null;view=null;lobby=[];isHost=false;lastS=-1;try{wake&&wake.release()}catch(e){}}
+function leave(){cleanup();setHash('');err('');show('intro')}
+function setHash(c){try{history.replaceState(null,'',location.pathname+location.search+(c?'#'+c:''))}catch(e){}}
+
+$('mk').onclick=()=>create();
+$('jn').onclick=()=>join($('code').value.trim().toUpperCase());
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('jn').click()});
+document.querySelectorAll('.leave').forEach(b=>b.onclick=leave);
+$('share').onclick=async()=>{
+  const url=location.href.split('#')[0]+'#'+code;
+  const data={title:'생물왕 김현서',text:`생물왕 김현서 방 코드 ${code} — 생물 대결하자!`,url};
+  try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);$('shmsg').textContent='링크를 복사했어요'}catch(e){$('shmsg').textContent=url}
+};
+
+/* ===== 이모티콘 ===== */
+const EMO=['😂','🤡','🫵','💀','🐢','😴','🥶','👏','🔥','L을 가져가','느리구나','킹받쥬?','야르!'];
+const lastEmo={};let myEmoAt=0;
+$('emo').innerHTML=EMO.map((e,i)=>`<button data-e="${i}" class="${e.length>2?'t':''}">${esc(e)}</button>`).join('');
+function relayEmo(pid,e){const msg=JSON.stringify({t:'emo',p:pid,e});for(const id in conns){try{conns[id].open&&conns[id].send(msg)}catch(x){}}showEmo(pid,e)}
+function showEmo(pid,e){
+  const g=view;if(!g||!g.seats||e<0||e>=EMO.length)return;
+  const i=g.seats.findIndex(s=>s.p===pid);if(i<0)return;
+  const chip=$('chips').children[i];if(!chip)return;
+  const r=chip.getBoundingClientRect();
+  const el=document.createElement('div');el.className='bub';el.style.setProperty('--c',COL[i]);
+  el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.bottom+4)+'px';
+  const t=EMO[e];el.innerHTML=(t.length>2?`<b>${esc(t)}</b>`:esc(t))+`<small>${esc(g.seats[i].nm)}</small>`;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),1900);
+  if(pid!==myId)tone(1400,.05,'triangle',.04);
+}
+$('emo').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-e]');if(!b||!view||!view.seats)return;
+  const now=Date.now();if(now-myEmoAt<700)return;myEmoAt=now;
+  const k=+b.dataset.e;
+  if(isHost)relayEmo(myId,k);else{send({t:'emo',e:k});showEmo(myId,k)}
+});
+
+/* ===== 방장: 게임 진행 ===== */
+const TMS={mc:40000,sa:45000};
+const tms=t=>TMS[t];
+let ANS=[];
+function phase(ph,ms,fn,extra){clearTimeout(ht);Object.assign(G,extra||{},{ph,ms,s:G.s+1});hostDL=Date.now()+ms;pub();if(fn)ht=setTimeout(fn,ms)}
+/* 이미 나온 문제는 다 돌 때까지 다시 안 나오게 (방장 기기에 기억) */
+function pickIds(t,n){
+  const all=(B[t]||B.basic).map((_,i)=>i);
+  let used=[];try{used=JSON.parse(localStorage.getItem('dpq-used-'+t)||'[]')}catch(e){}
+  if(!Array.isArray(used))used=[];
+  let pool=all.filter(i=>!used.includes(i));
+  if(pool.length<n){used=[];pool=all.slice()}
+  for(let i=pool.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const ids=pool.slice(0,n);
+  try{localStorage.setItem('dpq-used-'+t,JSON.stringify(used.concat(ids)))}catch(e){}
+  return ids;
+}
+function startGame(){
+  const seats=lobby.slice(0,8).map(x=>({p:x.id,nm:x.nm}));
+  if(seats.length<1)return err('참가자가 없어요','werr');
+  err('','werr');const k=seats.length;
+  const n=Math.min(nQ,(B[th]||B.basic).length);
+  const ids=pickIds(th,n);
+  G={ph:'',s:G?G.s:0,n,th,ids,sd:Math.random()*1e9|0,qi:-1,seats,sc:Array(k).fill(0),stk:Array(k).fill(0),done:Array(k).fill(false),pk:null,add:null,bn:null};
+  nextQ();
+}
+function nextQ(){
+  G.qi++;if(G.qi>=G.n){recordGame(G);return phase('end',0)}
+  ANS=G.seats.map(()=>null);
+  const t=qs(G)[G.qi].t;
+  phase('q',tms(t),reveal,{done:G.seats.map(()=>false),pk:null,add:null});
+}
+function reveal(){
+  if(G.ph!=='q')return;
+  const q=qs(G)[G.qi],w=G.qi>=G.n-3?2:1;
+  const ok=ANS.map(a=>!!(a&&right(q,a.k)));
+  G.stk=G.stk.map((v,i)=>ok[i]?v+1:0);
+  const bn=ok.map((o,i)=>o&&G.stk[i]>=3?Math.min(15,(G.stk[i]-2)*3):0);
+  const add=ANS.map((a,i)=>ok[i]?(10+Math.round(5*Math.max(0,a.left)/tms(q.t)))*w+bn[i]:0);
+  add.forEach((v,i)=>G.sc[i]+=v);
+  phase('rev',G.seats.length===1?900000:14000,nextQ,{pk:ANS.map(a=>a?a.k:-1),add,bn});
+}
+function input(i,t,k){
+  if(!G||!G.seats||i<0||i>=G.seats.length||t!=='a'||G.ph!=='q'||ANS[i])return;
+  ANS[i]={k,left:hostDL-Date.now()};G.done[i]=true;
+  if(ANS.every(Boolean))return reveal();
+  pub();
+}
+
+/* ===== 모두: 답 고르기 ===== */
+const mySeat=()=>view&&view.seats?view.seats.findIndex(s=>s.p===myId):-1;
+let myK=-1;
+function send(o){if(isHost)return;try{conn&&conn.open&&conn.send(o)}catch(e){}}
+$('ans').addEventListener('pointerdown',e=>{
+  const b=e.target.closest('button[data-k]');const g=view,i=mySeat();
+  if(!b||!g||g.ph!=='q'||i<0||g.done[i]||myA===g.s)return;
+  myA=g.s;myK=+b.dataset.k;vib();tone(660,.06,'sine',.05);
+  render();
+  if(isHost)input(i,'a',myK);else send({t:'a',s:g.s,k:myK});
+});
+$('ans').addEventListener('submit',e=>{
+  e.preventDefault();const g=view,i=mySeat(),inp=$('sa');
+  if(!g||g.ph!=='q'||i<0||g.done[i]||myA===g.s||!inp)return;
+  const v=inp.value.trim().slice(0,20);if(!v){inp.focus();return}
+  myA=g.s;myK=v;vib();tone(660,.06,'sine',.05);inp.blur();
+  render();
+  if(isHost)input(i,'a',v);else send({t:'a',s:g.s,k:v});
+});
+
+/* ===== 화면 ===== */
+function render(){
+  if(!code)return;
+  const g=view;
+  if(!g||g.ph==='lobby'||!g.seats)return renderWait(g);
+  if(g.ph==='end')return renderEnd(g);
+  show('game');
+  if(g.s!==lastS){lastS=g.s;t0=Date.now();if(g.ph==='q'&&lastQ!==g.qi){lastQ=g.qi;myK=-1;if(g.qi===0)GW=[]}sfx(g)}
+  const me=mySeat(),q=qs(g)[g.qi],rev=g.ph==='rev';
+  document.body.style.setProperty('--me',COL[Math.max(0,me)]);
+  $('chips').style.gridTemplateColumns=`repeat(${g.seats.length>4?Math.ceil(g.seats.length/2):g.seats.length},minmax(0,1fr))`;
+  $('chips').innerHTML=g.seats.map((s,i)=>`<div class="ch ${i===me?'me':''}" style="--c:${COL[i]}"><b>${esc(s.nm)}</b><div class="n">${g.sc[i]|0}</div><div class="s">${rev?(g.add[i]?`<span class="add">+${g.add[i]|0}</span>`:'—'):g.done[i]?'<span class="ok">✓ 완료</span>':'고민 중'}</div>${(g.stk&&g.stk[i]>=2)?`<div class="stk">🔥${g.stk[i]|0}연속</div>`:''}</div>`).join('');
+  $('qt').innerHTML=(q.t==='sa'?'주관식':'객관식')+(g.qi>=g.n-3?' · <span class="dm">🔥 보스 문제 ×2</span>':'');
+  $('qn').textContent=`${TH[g.th]||''} · Q${g.qi+1} / ${g.n}`;
+  $('q').textContent=q.q;$('q').classList.toggle('long',q.q.length>60);$('ans').classList.toggle('long',q.q.length>60);{const qe=engQ(q.q);$('qs').innerHTML=qe?`<button class="say" data-say="${esc(qe)}">🔊 문장 듣기</button>`:''}
+  $('emo').style.display=g.seats.length>1?'':'none';
+  if(rev&&me>=0&&LG!==g.sd+'-'+g.qi){LG=g.sd+'-'+g.qi;logAns(g.th,q,right(q,g.pk[me]))}
+  if(q.t==='mc'){
+    $('ans').dataset.key='';
+    const mk=rev&&me>=0?g.pk[me]:(me>=0&&g.done[me]?myK:-1);
+    $('ans').innerHTML=q.o.map((o,k)=>{
+      const cls=[rev&&k===q.a?'ok':'',rev&&k===mk&&k!==q.a?'no':'',k===mk?'mine':''].join(' ');
+      const who=rev?g.seats.map((s,i)=>g.pk[i]===k?`<i style="background:${COL[i]}" title="${esc(s.nm)}"></i>`:'').join(''):'';
+      return `<div class="opt"><button data-k="${k}" class="${cls}" ${g.ph!=='q'||(me>=0&&g.done[me])||me<0?'disabled':''}><span>${k+1}</span>${esc(o)}<em class="who">${who}</em></button>${hasEn(o)?`<button type="button" class="say" data-say="${esc(o)}" aria-label="발음 듣기">🔊</button>`:''}</div>`}).join('')+(rev?`<div class="exp"><b>해설</b>${esc(q.e)}</div>`:'');
+  }else if(!rev){
+    const key=g.sd+'-'+g.qi;
+    if($('ans').dataset.key!==key){
+      $('ans').dataset.key=key;
+      $('ans').innerHTML=`<form class="saf" autocomplete="off"><input id="sa" maxlength="20" placeholder="정답 입력" enterkeyhint="done"><button class="btn red" type="submit">제출</button></form><div class="sanote"></div>`;
+      if(me>=0)setTimeout(()=>{try{$('sa').focus()}catch(e){}},50);
+    }
+    const sent=me>=0&&g.done[me],inp=$('sa');
+    if(inp){inp.disabled=sent||me<0;inp.nextElementSibling.disabled=sent||me<0;if(sent&&typeof myK==='string')inp.value=myK}
+    $('ans').querySelector('.sanote').textContent=sent?'제출 완료! 다른 사람을 기다리는 중…':'띄어쓰기는 상관없어요';
+  }else{
+    $('ans').dataset.key='';
+    $('ans').innerHTML=`<div class="sar"><div class="sak">정답</div><div class="saa">${esc(q.a)}</div>${hasEn(q.a)?`<button type="button" class="say" data-say="${esc(q.a)}" style="margin-top:6px">🔊 발음 듣기</button>`:''}</div>`+g.seats.map((s,i)=>{const v=typeof g.pk[i]==='string'?g.pk[i]:'';const ok=right(q,v);return `<div class="sap ${ok?'ok':'no'}" style="--c:${COL[i]}"><i></i><b>${esc(s.nm)}</b><span>${v?esc(v):'(미제출)'}</span><em>${ok?'+'+(g.add[i]|0):'✗'}</em></div>`}).join('')+`<div class="exp"><b>해설</b>${esc(q.e)}</div>`;
+  }
+  const nd=g.done.filter(Boolean).length;
+  let st='';
+  if(g.ph==='q')st=me<0?'관전 중':g.done[me]?`${q.t==='sa'?'제출':'선택'} 완료 · ${nd}/${g.seats.length}명`:(q.t==='sa'?'정답을 입력하세요!':'정답을 고르세요!');
+  else if(rev)st=me<0?'정답 공개':g.add[me]?(g.bn&&g.bn[me]?`🔥${g.stk[me]|0}연속 정답! +${g.add[me]|0} (보너스 +${g.bn[me]|0})`:`정답! +${g.add[me]|0}`):(g.pk[me]===-1||g.pk[me]==='')?'시간초과':'오답';
+  $('status').textContent=st;if(rev&&isHost&&g.seats.length===1)$('status').insertAdjacentHTML('beforeend','<button class="btn red nx" id="nx">다음 문제 ▶</button>');
+  $('mine').innerHTML=me<0?'관전 중이에요':`내 점수<b>${g.sc[me]|0}</b>${rankTxt(g,me)}`;
+}
+let lastQ=-1;
+function rankTxt(g,me){if(g.seats.length===1)return g.stk&&g.stk[me]>=2?`🔥 ${g.stk[me]}연속 정답 중!`:'할 수 있어요! 💪';const r=1+g.sc.filter(v=>v>g.sc[me]).length;return `현재 ${r}위`}
+function sfx(g){
+  const me=mySeat();
+  if(g.ph==='q')tone(1046,.08,'sine',.05);
+  else if(g.ph==='rev'&&me>=0){if(g.add[me]){tone(660);setTimeout(()=>tone(990,.2),110)}else tone(170,.35,'sawtooth',.07);try{const q=qs(g)[g.qi],a=q.t==='mc'?q.o[q.a]:q.a;if(hasEn(a))setTimeout(()=>say(a),600)}catch(e){}}
+}
+function renderWait(g){
+  show('wait');loadRank();
+  const rows=lobby.slice(0,12).map((p,i)=>`<div class="pl"><i style="background:${COL[i%8]}"></i><b>${esc(p.nm)}</b>${i===0?'<small>방장</small>':''}${p.id===myId?'<small>나</small>':''}${i>=8?'<small>관전</small>':''}</div>`);
+  for(let i=lobby.length;i<8;i++)rows.push('<div class="pl empty">빈 자리</div>');
+  $('plist').innerHTML=rows.join('');
+  $('hostbox').style.display=isHost?'':'none';
+  $('guestnote').style.display=isHost?'none':'';
+  $('guestnote').textContent=g?'방장이 시작하기를 기다리는 중…':'방장과 연결 중…';
+  $('thname').textContent=g&&g.th?TH[g.th]:'';$('thbox').style.display=isHost?'none':'';
+  if(isHost){$('ths').innerHTML=Object.keys(TH).map(k=>`<button data-t="${k}" aria-pressed="${k===th}">${TH[k]}</button>`).join('');$('lens').innerHTML=[5,10,20,30].map(n=>`<button data-n="${n}" aria-pressed="${n===nQ}">${n}문제</button>`).join('');$('go').disabled=lobby.length<1;$('go').style.opacity=1;$('go').textContent=lobby.length<2?'혼자 시작하기':'게임 시작'}
+}
+$('ths').onclick=e=>{const b=e.target.closest('button');if(b){th=b.dataset.t;if(G&&G.ph==='lobby'){G.th=th;pub()}}};
+$('lens').onclick=e=>{const b=e.target.closest('button');if(b){nQ=+b.dataset.n;if(G&&G.ph==='lobby'){G.n=nQ;pub()}}};
+$('go').onclick=()=>{if(isHost)startGame()};
+function renderEnd(g){
+  show('end');
+  if(g.s!==lastS){lastS=g.s;rkEnd(g);tone(392,.2,'triangle');setTimeout(()=>tone(523,.2,'triangle'),180);setTimeout(()=>tone(784,.4,'triangle'),360)}
+  const r=g.seats.map((s,i)=>({nm:s.nm,sc:g.sc[i]|0,i})).sort((a,b)=>b.sc-a.sc);
+  const top=r.filter(x=>x.sc===r[0].sc);
+  $('win').textContent=top.length>1?'공동 우승':`${r[0].nm} 우승`;
+  $('wsub').textContent=(TH[g.th]?TH[g.th]+' · ':'')+(top.length>1?`${top.map(x=>x.nm).join(' · ')} · ${r[0].sc}점`:`${r[0].sc}점으로 1위`);
+  if(g.seats.length===1){const n=g.n,c=Math.max(0,n-GW.length),p=c/n;$('win').textContent=p>=.9?'생물왕 등극 각! 👑':p>=.7?'잘하고 있어요! 🎉':p>=.4?'한 걸음 성장! 🌱':'괜찮아, 오답노트가 있잖아 💪';$('wsub').textContent=`${TH[g.th]} · ${n}문제 중 ${c}개 정답 · ${r[0].sc}점`}
+  $('rank').innerHTML=r.map((p,k)=>`<div class="rk" style="--c:${COL[p.i]}"><span class="n">${k+1}</span><b>${esc(p.nm)}</b><span></span><span class="p">${p.sc}점</span></div>`).join('');
+  $('again').style.display=isHost?'':'none';
+}
+$('again').onclick=()=>{if(isHost){clearTimeout(ht);G={ph:'lobby',s:(G?G.s:0)+1,n:nQ,th};pub()}};
+
+
+
+/* ===== 발음(TTS) · 공부 기록 · 오답노트 ===== */
+const hasEn=s=>false;
+function engQ(s){return '';s=String(s);const m=s.match(/"([^"]*[A-Za-z][^"]*)"/);let e=m?m[1]:'';if(!e){const all=s.match(/[A-Za-z][A-Za-z0-9 ,.'’?!\-]*[A-Za-z0-9.?!]/g)||[];e=all.sort((a,b)=>b.length-a.length)[0]||''}e=e.replace(/_{2,}/g,'...').trim();return e.length>=2&&/[A-Za-z]{2,}/.test(e)?e:''}
+let VO=null;function pickV(){try{const v=speechSynthesis.getVoices();VO=v.find(x=>/en[-_]US/i.test(x.lang)&&/google|samantha|natural/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+function say(txt){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(String(txt).replace(/_{2,}/g,'...'));u.lang='en-US';u.rate=.85;if(VO)u.voice=VO;s.speak(u)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(b){e.preventDefault();say(b.dataset.say);return}if(e.target.id==='nx'&&isHost&&G&&G.ph==='rev'){clearTimeout(ht);nextQ()}});
+const ST_K='bio-stats',WN_K='bio-wrong';let GW=[],LG='',showWN=false;
+const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+function logAns(th,q,ok){const s=jget(ST_K,{});const x=s[th]||(s[th]={n:0,c:0});x.n++;if(ok)x.c++;const d=new Date().toLocaleDateString('sv');s.days=Array.isArray(s.days)?s.days:[];if(!s.days.includes(d))s.days.push(d);try{localStorage.setItem(ST_K,JSON.stringify(s))}catch(e){}
+ const a=q.t==='mc'?q.o[q.a]:q.a;let w=jget(WN_K,[]).filter(z=>z&&z.q!==q.q);if(!ok){w.unshift({q:q.q,a,e:q.e,th});GW.push({q:q.q,a,e:q.e})}try{localStorage.setItem(WN_K,JSON.stringify(w.slice(0,300)))}catch(e){}}
+function wnHTML(L,empty){if(!L.length)return '<div class="rkemp">'+empty+'</div>';return L.map(z=>'<div class="wn"><div class="wq">'+esc(z.q)+(engQ(z.q)?' <button type="button" class="say" data-say="'+esc(engQ(z.q))+'" style="padding:2px 10px;font-size:13px">🔊</button>':'')+'</div><div>정답: <span class="wa">'+esc(z.a)+'</span>'+(hasEn(z.a)?' <button type="button" class="say" data-say="'+esc(z.a)+'" style="padding:2px 10px;font-size:13px">🔊</button>':'')+'</div><div class="we">'+esc(z.e)+'</div></div>').join('')}
+function statHTML(){const s=jget(ST_K,{});let n=0,c=0;for(const k in TH){if(s[k]){n+=s[k].n;c+=s[k].c}}const days=(s.days||[]).length,w=jget(WN_K,[]).length;
+ if(!n)return '<div class="rkemp">아직 기록이 없어요. 첫 판 가보자! 🧬</div>';
+ const p=Math.round(c/n*100);const lv=Object.keys(TH).map(k=>s[k]&&s[k].n?TH[k]+' '+Math.round(s[k].c/s[k].n*100)+'%':'').filter(Boolean).join(' · ');
+ const ch=p>=85?'이 정도면 생물왕 자격 충분! 👑':p>=65?'실력이 눈에 띄게 늘고 있어요! 🎉':p>=40?'꾸준함이 최고의 재능이에요 🌱':'틀리면서 느는 거예요. 오늘도 잘했어요 💪';
+ return '<div class="stt"><div><b>'+days+'일</b><span>공부한 날</span></div><div><b>'+n+'</b><span>푼 문제</span></div><div><b>'+p+'%</b><span>정답률</span></div></div><div class="cheer">'+ch+'</div><div class="cheer" style="color:var(--dim);font-size:12px">'+esc(lv)+(w?' · 오답노트 '+w+'개':'')+'</div>'}
+const AT_K='bio-att',CP_K='bio-coupons';
+const dkey=x=>x.toLocaleDateString('sv');const today=()=>dkey(new Date());
+function streak(){const d=new Set(jget(AT_K,[]));let n=0;const x=new Date();if(!d.has(dkey(x)))x.setDate(x.getDate()-1);while(d.has(dkey(x))){n++;x.setDate(x.getDate()-1)}return n}
+function checkIn(){const d=jget(AT_K,[]),td=today();if(d.includes(td))return null;d.push(td);try{localStorage.setItem(AT_K,JSON.stringify(d.slice(-500)))}catch(e){}
+ const s=streak(),got=[],cps=jget(CP_K,[]);if(s%7===0)got.push({k:'coffee',s});if(s%30===0)got.push({k:'chicken',s});
+ got.forEach(g=>{g.id=Math.random().toString(36).slice(2,8).toUpperCase();g.d=td;g.nm=(myNm||'뚜네').slice(0,10);cps.unshift(g)});try{localStorage.setItem(CP_K,JSON.stringify(cps.slice(0,200)))}catch(e){}return{s,got}}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+async function cpImg(c){try{await Promise.all([document.fonts.load('40px Jua'),document.fonts.load('60px "Great Vibes"')])}catch(e){}
+ const W=720,H=1040,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),cof=c.k==='coffee';
+ const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,cof?'#8a5a44':'#ffb347');gr.addColorStop(1,cof?'#2e1d16':'#e8432d');x.fillStyle=gr;x.fillRect(0,0,W,H);
+ x.globalAlpha=.12;x.fillStyle='#fff';x.font='40px Jua';for(let i=0;i<14;i++)x.fillText(cof?'☕':'🍗',(i*137)%W,(i*211)%H);x.globalAlpha=1;
+ x.fillStyle='#fff8ef';rr(x,48,70,W-96,H-140,40);x.fill();
+ const cutY=760;x.fillStyle=cof?'#5a3b2e':'#f2603a';x.beginPath();x.arc(48,cutY,28,0,7);x.arc(W-48,cutY,28,0,7);x.fill();
+ x.setLineDash([14,12]);x.strokeStyle='#d9cbb8';x.lineWidth=3;x.beginPath();x.moveTo(90,cutY);x.lineTo(W-90,cutY);x.stroke();x.setLineDash([]);
+ x.textAlign='center';x.fillStyle=cof?'#8a5a44':'#e8432d';x.font='76px "Great Vibes"';x.fillText('Coupon',W/2,170);
+ x.font='150px serif';x.fillText(cof?'☕':'🍗',W/2,345);
+ x.fillStyle='#2b2238';x.font='74px Jua';x.fillText(cof?'커피 쿠폰':'치킨 쿠폰',W/2,455);
+ x.fillStyle='#21b874';x.font='36px Jua';x.fillText(c.nm+'님 '+c.s+'일 연속 출석 달성!',W/2,520);
+ x.fillStyle='#4a4560';x.font='32px Jua';(cof?['이 쿠폰을 보여주면','원하는 커피 한 잔 사드립니다 💕']:['이 쿠폰을 보여주면','치킨 한 마리 무조건 사드립니다 💕']).forEach((l,i)=>x.fillText(l,W/2,600+i*48));
+ x.fillStyle='#8f8a9e';x.font='24px Jua';x.fillText('※ 영어 공부 열심히 한 사람만 받을 수 있음',W/2,712);
+ x.fillStyle='#2b2238';x.font='30px Jua';x.fillText('사용처: 남자친구 (무조건 사줘야 함)',W/2,835);
+ x.fillStyle='#8f8a9e';x.font='24px Jua';x.fillText('발행일 '+c.d+'  ·  No. '+c.id,W/2,885);
+ x.fillStyle='#3b2f7a';x.font='34px Jua';x.fillText('영어왕 뚜네',W/2-38,945);x.fillStyle='#e0a800';x.font='52px "Great Vibes"';x.fillText('Lee',W/2+100,948);
+ return cv.toDataURL('image/jpeg',.92)}
+async function cpShare(c){const url=await cpImg(c);const nm='coupon-'+c.k+'-'+c.id+'.jpg';try{const b=await (await fetch(url)).blob();const f=new File([b],nm,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:(c.k==='coffee'?'☕ 커피':'🍗 치킨')+' 쿠폰 도착! '+c.s+'일 연속 영어 공부했어요. 사주세요 💕'});return}}catch(e){if(e&&e.name==='AbortError')return}cpSave(url,nm)}
+function cpSave(url,nm){const a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove()}
+async function showCp(c,head){const url=await cpImg(c);let m=document.getElementById('cpm');if(!m){m=document.createElement('div');m.id='cpm';document.body.appendChild(m)}
+ m.innerHTML='<div class="cpw">'+(head?'<div class="cph">'+esc(head)+'</div>':'')+'<img src="'+url+'" alt="쿠폰"><button class="btn red" id="cpS">💌 남친에게 보내기</button><div class="cpb"><button class="btn ghost" id="cpD">💾 이미지 저장</button><button class="btn ghost" id="cpX">닫기</button></div></div>';
+ m.style.display='flex';$('cpS').onclick=()=>cpShare(c);$('cpD').onclick=()=>cpSave(url,'coupon-'+c.k+'-'+c.id+'.jpg');$('cpX').onclick=()=>{m.style.display='none'};
+ if(head){tone(523,.15,'triangle');setTimeout(()=>tone(659,.15,'triangle'),150);setTimeout(()=>tone(1046,.35,'triangle'),300)}}
+function toast(s){const d=document.createElement('div');d.className='tst';d.textContent=s;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function attEnd(){if(mySeat()<0)return;const r=checkIn();if(!r)return;drawRank();if(r.got.length){showCp(r.got[r.got.length-1],'🎉 '+r.s+'일 연속 출석! 쿠폰 도착!')}else{const nx=7-r.s%7;toast('✅ 오늘 출석 완료! 🔥 연속 '+r.s+'일 · 커피쿠폰까지 '+nx+'일')}}
+function cpList(){const L=jget(CP_K,[]);if(!L.length)return '';return '<div class="cpl"><div class="cplh">🎁 내 쿠폰함 ('+L.length+')</div>'+L.map((c,i)=>'<button type="button" class="cpi" data-cp="'+i+'">'+(c.k==='coffee'?'☕ 커피':'🍗 치킨')+' 쿠폰 <small>'+esc(c.d)+' · '+c.s+'일 연속</small></button>').join('')+'</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cp]');if(b){const c=jget(CP_K,[])[+b.dataset.cp];if(c)showCp(c,'')}});
+function recordGame(g){}
+function drawRank(){const a=$('rkI');if(a)a.innerHTML=showWN?wnHTML(jget(WN_K,[]),'오답노트가 비어 있어요. 완벽해요! ✨'):statHTML();const mb=$('rkMore');if(mb)mb.textContent=showWN?'공부 기록 보기':'오답노트 보기 ('+jget(WN_K,[]).length+')';
+ const w=$('rkW');if(w)w.innerHTML=statHTML();const e=$('rkE');if(e)e.innerHTML=wnHTML(GW,'이번 판은 전부 맞혔어요! 대단해요 🎉')}
+function loadRank(){drawRank()}
+function rkEnd(g){const s=$('rkEs');if(s)s.textContent=GW.length?GW.length+'문제 · 다음 판에서 꼭 맞혀요!':'';drawRank()}
+if($('rkMore'))$('rkMore').onclick=()=>{showWN=!showWN;drawRank()};
+drawRank();
+
+/* ===== BGM (자체 제작 신스 음악) ===== */
+const BGM=(()=>{let ctx=null,mst=null,nb=null,on=true,mode='',nt=0,step=0,tmr=null,unl=false;
+try{on=localStorage.getItem('bgm')!=='0'}catch(e){}
+const N=m=>440*Math.pow(2,(m-69)/12);
+function init(){if(ctx)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ctx=ac;mst=ctx.createGain();mst.gain.value=0;mst.connect(ctx.destination);const L=ctx.sampleRate;nb=ctx.createBuffer(1,L,L);const d=nb.getChannelData(0);for(let i=0;i<L;i++)d[i]=Math.random()*2-1}
+function note(t,f,dur,type,v,o){o=o||{};const s=ctx.createOscillator(),g=ctx.createGain();s.type=type;s.frequency.setValueAtTime(f,t);if(o.sw)s.frequency.exponentialRampToValueAtTime(o.sw,t+o.swt);let n=s;if(o.lp){const fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;fl.Q.value=o.q||1;s.connect(fl);n=fl}n.connect(g);g.connect(mst);const a=o.att||.008;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(dur,a+.02));s.start(t);s.stop(t+dur+.05)}
+function noise(t,dur,v,ft,ff){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=nb;f.type=ft;f.frequency.value=ff;s.connect(f);f.connect(g);g.connect(mst);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.start(t,Math.random()*.5);s.stop(t+dur+.02)}
+const CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]];
+const HOOK=[76,-1,74,76,-1,79,-1,76,74,-1,72,-1,69,-1,72,74];
+function calm(st,t,sp){const bar=st>>4,b=st&15,c=CH[bar&3];
+ if(b===0){c.forEach(m=>note(t,N(m),sp*16,'triangle',.022,{att:.9,lp:1200}));note(t,N(c[0]-24),sp*16,'sine',.07,{att:.4})}
+ if(b%2===0){const ar=[0,1,2,1,0,2,1,2][(b>>1)];note(t,N(c[ar]+12),sp*5,'sine',.028,{lp:2400})}
+ if(b===10&&(bar&1))note(t,N(c[2]+24),sp*6,'sine',.014)}
+function dm(st,t,sp){const bar=st>>4,b=st&15,c=CH[bar&3],build=(st&63)>=56;
+ if(b%4===0&&!(build&&b>=8)){note(t,150,.3,'sine',.55,{sw:42,swt:.13})}
+ if(build&&b%2===0)noise(t,.09,.1+(b/16)*.12,'bandpass',1800);
+ if(b===4||b===12)noise(t,.16,.16,'bandpass',1500);
+ if(b%4===2)noise(t,.05,.07,'highpass',7500);else if(b%2)noise(t,.02,.025,'highpass',9000);
+ if(b%2===1||b%4===2)note(t,N(c[0]-24+(b%4===2?12:0)),sp*.9,'sawtooth',.07,{lp:520,q:6});
+ const ar=[0,1,2,1,2,0,1,2][b&7];note(t,N(c[ar]+12+((b&8)?12:0)),sp*.8,'square',.018,{lp:2600});
+ const h=HOOK[b];if(h>0&&(bar&2))note(t,N(h),sp*1.7,'sawtooth',.03,{lp:3200,q:3})}
+function tick(){if(!ctx||!mode)return;const sp=60/(mode==='dm'?128:72)/4;if(nt<ctx.currentTime)nt=ctx.currentTime+.05;while(nt<ctx.currentTime+.25){try{(mode==='dm'?dm:calm)(step,nt,sp)}catch(e){}nt+=sp;step=(step+1)&63}}
+function set(m){if(!on||!unl||document.hidden)m='';if(m===mode)return;mode=m;if(!ctx){if(!m)return;init()}const n=ctx.currentTime;mst.gain.cancelScheduledValues(n);mst.gain.setValueAtTime(mst.gain.value,n);if(!m){mst.gain.linearRampToValueAtTime(0,n+.4);return}if(ctx.state==='suspended')ctx.resume();step=0;nt=n+.12;mst.gain.linearRampToValueAtTime(m==='dm'?.85:.75,n+1.5);if(!tmr)tmr=setInterval(tick,40)}
+function want(){try{const g=view;if(code&&g&&g.seats&&(g.ph==='q'||g.ph==='rev')&&g.qi>=g.n-3)return 'dm'}catch(e){}return 'calm'}
+function btn(){const b=document.getElementById('bgmb');if(b){b.textContent=on?'🔊 BGM':'🔇 BGM';b.classList.toggle('off',!on)}}
+function upd(){set(want())}
+function toggle(){on=!on;try{localStorage.setItem('bgm',on?'1':'0')}catch(e){}btn();unl=true;upd()}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#bgmb'))return;if(!unl){unl=true;upd()}},true);
+document.addEventListener('visibilitychange',upd);
+setInterval(upd,400);
+return{toggle,btn,upd}})();
+(()=>{const b=document.createElement('button');b.id='bgmb';b.type='button';b.setAttribute('aria-label','배경음악 켜기/끄기');b.onclick=e=>{e.stopPropagation();BGM.toggle()};document.body.appendChild(b);BGM.btn()})();
+
+(function loop(){const g=view;let r=0;if(g&&g.ms&&$('game').classList.contains('on'))r=Math.max(0,1-(Date.now()-t0)/g.ms);$('tbar').style.width=(r*100)+'%';requestAnimationFrame(loop)})();
+}
+</script>
+</body>
+</html>
