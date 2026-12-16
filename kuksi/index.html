@@ -108,6 +108,7 @@ body #intro.scr{background:radial-gradient(85% 42% at 50% 0%,rgba(255,181,71,.24
   <div class="join"><input id="code" maxlength="4" placeholder="코드" autocomplete="off" aria-label="방 코드"><button class="btn ghost" id="jn">입장</button></div>
   <div class="err" id="err"></div>
   <div id="conn"></div>
+  <div class="rkbox" id="kwIbox"><div class="rkh">📝 나의 오답노트 <small id="kwIs"></small></div><div id="kwI"></div><button type="button" class="rkmore" id="kwIAll"></button></div>
   <div class="rkbox" id="rkIbox"><div class="rkh">🏆 명예의 전당 <small>우승 횟수 → 도합 점수 순 · 2인 이상 판만 기록</small></div><div id="rkI" class="rkl"><div class="rkemp">불러오는 중…</div></div><button type="button" class="rkmore" id="rkMore">전체 순위 보기</button></div>
   <a class="cof sm" href="https://qr.kakaopay.com/Fc3LVOMD3" target="_blank" rel="noopener">☕ 개발자에게 커피 한 잔<small>후원은 지속적인 패치에 도움이 됩니다 🙏</small></a>
   <details class="how"><summary>룰 보기</summary><ul>
@@ -726,7 +727,7 @@ let rj=0;function lost(){if(!code||isHost)return;const c=code;cleanup();$('code'
 function autoRe(c){if(rj>=10){rj=0;err('방장과 연결이 끊겼어요. 방장이 사이트 화면으로 돌아오면 입장을 다시 눌러 주세요');return}rj++;err('방장과 연결이 끊겨 다시 연결하는 중… ('+rj+'/10)');setTimeout(()=>{if(!code)join(c)},3000)}
 function killPeer(x){try{if(x){x.removeAllListeners&&x.removeAllListeners('disconnected');x.destroy()}}catch(e){}}
 function cleanup(){clearTimeout(ht);relEnd();hostRelEnd();killPeer(peer);peer=null;conn=null;conns={};code='';G=null;view=null;lobby=[];isHost=false;lastS=-1;try{wake&&wake.release()}catch(e){}}
-function leave(){cleanup();setHash('');err('');show('intro')}
+function leave(){cleanup();setHash('');err('');show('intro');try{kIOpen=false;kIDraw()}catch(e){}}
 function setHash(c){try{history.replaceState(null,'',location.pathname+location.search+(c?'#'+c:''))}catch(e){}}
 
 $('mk').onclick=()=>create();
@@ -913,7 +914,9 @@ const kGet=()=>{try{return JSON.parse(localStorage.getItem(KW_K))||[]}catch(e){r
 function kLog(th,q,ok,pk){try{const a=q.t==='mc'?q.o[q.a]:q.a;const my=q.t==='mc'?(Number.isInteger(pk)&&pk>=0?q.o[pk]:'(시간초과)'):(typeof pk==='string'&&pk?pk:'(미제출)');let w=kGet().filter(z=>z&&z.q!==q.q);if(!ok){const z={q:q.q,a,my,e:q.e,th,d:new Date().toLocaleDateString('sv')};w.unshift(z);KGW.push(z)}localStorage.setItem(KW_K,JSON.stringify(w.slice(0,500)))}catch(e){}}
 function kHTML(L,empty,del){if(!L.length)return '<div class="rkemp">'+empty+'</div>';return L.map((z,i)=>'<div class="kw">'+(del?'<button type="button" class="kd" data-kd="'+i+'">외웠어요 ✓</button>':'')+'<div class="kq">'+esc(z.q)+'</div><div>정답: <span class="ka">'+esc(z.a)+'</span></div><div>내 답: <span class="km">'+esc(z.my)+'</span></div><div class="ke">'+esc(z.e)+'</div></div>').join('')}
 function kDraw(){const e=$('kwE');if(!e)return;const all=kGet();e.innerHTML=kAll?kHTML(all,'누적 오답노트가 비어 있어요 ✨',true):kHTML(KGW,'이번 판은 전부 맞혔어요! 🎉',false);const s=$('kwS');if(s)s.textContent=kAll?'누적 '+all.length+'문제 · 다시 맞히면 자동 삭제':(KGW.length?'이번 판 '+KGW.length+'문제 · 내 폰에만 저장':'');const b=$('kwAll');if(b)b.textContent=kAll?'이번 판 오답만 보기':'누적 오답노트 보기 ('+all.length+')'}
-document.addEventListener('click',ev=>{const d=ev.target.closest&&ev.target.closest('[data-kd]');if(d){const w=kGet();w.splice(+d.dataset.kd,1);try{localStorage.setItem(KW_K,JSON.stringify(w))}catch(e){}kDraw();return}if(ev.target.id==='kwAll'){kAll=!kAll;kDraw()}});
+document.addEventListener('click',ev=>{const d=ev.target.closest&&ev.target.closest('[data-kd]');if(d){const w=kGet();w.splice(+d.dataset.kd,1);try{localStorage.setItem(KW_K,JSON.stringify(w))}catch(e){}kDraw();kIDraw();return}if(ev.target.id==='kwAll'){kAll=!kAll;kDraw()}if(ev.target.id==='kwIAll'){kIOpen=!kIOpen;kIDraw()}});
+let kIOpen=false;function kIDraw(){const e=$('kwI');if(!e)return;const all=kGet();e.innerHTML=kHTML(kIOpen?all:all.slice(0,3),'아직 틀린 문제가 없어요. 한 판 해보세요! 🦷',true);const s=$('kwIs');if(s)s.textContent=all.length?'누적 '+all.length+'문제 · 내 폰에만 저장':'';const b=$('kwIAll');if(b){b.style.display=all.length>3?'':'none';b.textContent=kIOpen?'접기':'전체 보기 ('+all.length+')'}}
+kIDraw();
 function renderEnd(g){
   show('end');
   if(g.s!==lastS){lastS=g.s;rkEnd(g);kAll=false;kDraw();tone(392,.2,'triangle');setTimeout(()=>tone(523,.2,'triangle'),180);setTimeout(()=>tone(784,.4,'triangle'),360)}
