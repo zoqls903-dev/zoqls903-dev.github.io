@@ -884,9 +884,9 @@ function recordGame(g){try{if(!isHost||!g||!Array.isArray(g.seats)||g.seats.leng
 function loadRank(force){if(RKbusy||(!force&&RK&&Date.now()-RKat<30000))return;RKbusy=true;
  fetch(RDB+'.json?x='+Date.now(),{cache:'no-store'}).then(x=>x.json()).then(d=>{const m={};
   for(const k in (d||{})){const x=d[k];if(!x||!x.r)continue;(Array.isArray(x.r)?x.r:Object.values(x.r)).forEach(p=>{if(!p||typeof p.n!=='string')return;const o=m[p.n]||(m[p.n]={n:p.n,w:0,s:0,g:0});o.w+=p.w?1:0;o.s+=(+p.s||0);o.g++})}
-  const L=Object.values(m),bs=L.slice().sort((a,b)=>b.s-a.s);
-  L.forEach(o=>{const i=bs.findIndex(x=>x.s===o.s),p=bs.length<2?0:i/bs.length;o.t=p<0.3?0:p<0.7?1:2});
-  L.sort((a,b)=>b.w-a.w||b.s-a.s||a.g-b.g);RK=L;RKat=Date.now();RKbusy=false;drawRank()}).catch(()=>{RKbusy=false;if(!RK)['rkI','rkW','rkE'].forEach(id=>{const e=$(id);if(e)e.innerHTML='<div class="rkemp">랭킹을 불러오지 못했어요</div>'})})}
+  const L=Object.values(m);
+  L.sort((a,b)=>b.w-a.w||b.s-a.s||a.g-b.g);
+  L.forEach(o=>{const i=L.findIndex(x=>x.w===o.w&&x.s===o.s),p=L.length<2?0:i/L.length;o.t=p<0.3?0:p<0.7?1:2});RK=L;RKat=Date.now();RKbusy=false;drawRank()}).catch(()=>{RKbusy=false;if(!RK)['rkI','rkW','rkE'].forEach(id=>{const e=$(id);if(e)e.innerHTML='<div class="rkemp">랭킹을 불러오지 못했어요</div>'})})}
 function rkRow(o,i,me){return '<div class="rkr'+(me?' me':'')+'"><span class="no">'+(i+1)+'</span><span class="tier t'+o.t+'">'+TIER[o.t]+'</span><b>'+esc(o.n)+'</b><span class="wn">🏆'+o.w+'</span><span class="pt">'+o.s.toLocaleString()+'점</span></div>'}
 function rkList(n){const nm=(myNm||($('nick')&&$('nick').value)||'').trim();if(!RK||!RK.length)return '<div class="rkemp">아직 기록이 없어요. 2명 이상 한 판 끝까지 하면 등록돼요!</div>';
  let h=RK.slice(0,n).map((o,i)=>rkRow(o,i,o.n===nm)).join('');const mi=RK.findIndex(o=>o.n===nm);
