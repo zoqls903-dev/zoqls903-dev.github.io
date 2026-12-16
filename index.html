@@ -185,6 +185,7 @@ input:focus{border-color:var(--red)}
 </section>
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script async src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 {
 const B={
@@ -540,7 +541,7 @@ try{$('nick').value=localStorage.getItem('dpq-nick')||''}catch(e){}
 const urlCode=()=>{const m=(location.hash||'').slice(1).toUpperCase();return /^[A-Z]{4}$/.test(m)?m:''};
 if(urlCode()){$('code').value=urlCode();$('conn').textContent=`초대받은 방: ${urlCode()} · 닉네임 쓰고 입장을 누르세요`}
 const err=(t,id='err')=>{$(id).textContent=t};
-if(!window.Peer)$('conn').textContent='연결 모듈을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.';
+if(!window.Peer&&!document.querySelector('script[src*=mqtt]'))$('conn').textContent='연결 모듈을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.';
 
 const ICE={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'turn:eu-0.turn.peerjs.com:3478',username:'peerjs',credential:'peerjsp'},{urls:'turn:us-0.turn.peerjs.com:3478',username:'peerjs',credential:'peerjsp'}]}};
 const rc=()=>{let s='';for(let i=0;i<4;i++)s+='ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0];return s};
@@ -554,9 +555,9 @@ function create(tries=0){
   const c=rc();
   const p=new Peer(PFX+c.toLowerCase(),ICE);
   p.on('open',id=>{peer=p;code=c;isHost=true;myId=id;lobby=[{id,nm:myNm}];conns={};G={ph:'lobby',s:0,n:nQ,th};
-    setHash(c);err('');$('wcode').textContent=c;keepAwake();pub();});
+    setHash(c);err('');$('wcode').textContent=c;keepAwake();hostRelay(c);pub();});
   p.on('connection',onGuest);
-  p.on('error',e=>{if(e.type==='unavailable-id'&&tries<5){p.destroy();create(tries+1)}else if(!peer)err('방을 만들지 못했어요. 잠시 후 다시 시도하세요');});
+  p.on('error',e=>{if(e.type==='unavailable-id'&&tries<5){p.destroy();create(tries+1)}else if(!peer&&!code){if(window.mqtt){killPeer(p);code=c;isHost=true;myId='h'+Math.random().toString(36).slice(2,10);lobby=[{id:myId,nm:myNm}];conns={};G={ph:'lobby',s:0,n:nQ,th};setHash(c);err('');$('wcode').textContent=c;keepAwake();hostRelay(c);pub()}else err('방을 만들지 못했어요. 잠시 후 다시 시도하세요')}});
   p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
 }
 let rhB=false;function rehost(n=0){if(!isHost||!code||(rhB&&n===0))return;rhB=true;const c=code;killPeer(peer);const p=new Peer(PFX+c.toLowerCase(),ICE);peer=p;
@@ -596,30 +597,76 @@ function pub(){
   render();
 }
 
+/* ===== 중계(MQTT) 우회: 직접 연결이 안 될 때 ===== */
+const BRK=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const RT=c=>'dpq-sv/'+PFX+c.toLowerCase();
+function mkVC(id,cl,T,pre){return{peer:id,open:true,cl,last:Date.now(),_h:{},on(e,f){(this._h[e]=this._h[e]||[]).push(f)},emit(e,a){(this._h[e]||[]).slice().forEach(f=>{try{f(a)}catch(x){}})},send(m){try{this.cl&&this.cl.publish(pre?T+'/h':T+'/g/'+id,pre?JSON.stringify({f:id,d:m}):(typeof m==='string'?m:JSON.stringify(m)))}catch(e){}},close(){this.open=false}}}
+let HREL=[],HVC={};
+function hostRelEnd(){HREL.forEach(x=>{try{x.end(true)}catch(e){}});HREL=[];HVC={}}
+function hostRelay(c){hostRelEnd();if(!window.mqtt){setTimeout(()=>{if(isHost&&code===c&&!HREL.length)hostRelay(c)},2500);return}const T=RT(c);
+ BRK.forEach(u=>{let cl;try{cl=mqtt.connect(u,{clientId:'h'+Math.random().toString(36).slice(2,10),clean:true,connectTimeout:8000,reconnectPeriod:3000,keepalive:30})}catch(e){return}
+  cl.on('connect',()=>cl.subscribe(T+'/h',{qos:0}));cl.on('error',()=>{});
+  cl.on('message',(tp,pl)=>{if(!isHost||code!==c)return;let m;try{m=JSON.parse(pl.toString())}catch(e){return}
+   if(!m||typeof m.f!=='string'||!/^r[a-z0-9]{4,14}$/.test(m.f)||!m.d||typeof m.d!=='object')return;
+   let vc=HVC[m.f];
+   if(!vc||!vc.open){if(m.d.t!=='hello')return;vc=mkVC(m.f,cl,T,false);HVC[m.f]=vc;onGuest(vc)}
+   vc.cl=cl;vc.last=Date.now();
+   if(m.d.t==='ping'){vc.send({t:'pong'});return}
+   vc.emit('data',m.d)});
+  HREL.push(cl)});
+ const sw=setInterval(()=>{for(const k in HVC){const v=HVC[k];if(v.open&&Date.now()-v.last>25000){v.open=false;delete HVC[k];v.emit('close')}}},5000);
+ HREL.push({end:()=>clearInterval(sw)});
+}
+let REL=null;
+function relEnd(){if(REL){const x=REL;REL=null;try{x.end()}catch(e){}}}
+function relayJoin(c,cb){
+ if(!window.mqtt){cb.fail();return}
+ const rid='r'+Math.random().toString(36).slice(2,12),T=RT(c);let bi=0,cl=null,ok=false,dead=false,last=0,pi=null;
+ const vc=mkVC(rid,null,T,true);
+ const end=()=>{dead=true;clearInterval(pi);vc.open=false;try{cl&&cl.end(true)}catch(e){}};
+ REL={end};
+ const tryB=()=>{if(dead)return;if(bi>=BRK.length){end();cb.fail();return}
+  const u=BRK[bi++];const my=mqtt.connect(u,{clientId:rid+bi,clean:true,connectTimeout:6000,reconnectPeriod:0,keepalive:30});cl=my;vc.cl=my;
+  const tt=setTimeout(()=>{if(!ok&&!dead){try{my.end(true)}catch(e){}tryB()}},8000);
+  my.on('connect',()=>{my.subscribe(T+'/g/'+rid,{qos:0},()=>{vc.send({t:'hello',nm:myNm});setTimeout(()=>{if(!ok&&!dead)vc.send({t:'hello',nm:myNm})},2500)})});
+  my.on('error',()=>{});
+  my.on('message',(tp,pl)=>{if(dead||cl!==my)return;let m;try{m=JSON.parse(pl.toString())}catch(e){return}last=Date.now();
+   if(!ok){ok=true;clearTimeout(tt);my.options.reconnectPeriod=2000;pi=setInterval(()=>{if(dead)return;vc.send({t:'ping'});if(Date.now()-last>25000){end();vc.emit('close')}},5000);cb.ok(vc,rid)}
+   vc.emit('data',m)});
+ };
+ tryB();
+}
+function gData(d){let m=d;if(typeof m==='string'){try{m=JSON.parse(m)}catch(e){return}}if(m&&m.t==='st'){view=m.g;lobby=Array.isArray(m.lobby)?m.lobby:[];render()}else if(m&&m.t==='emo'&&typeof m.p==='string'&&m.p!==myId&&Number.isInteger(m.e))showEmo(m.p,m.e)}
+
 /* ===== 입장 (손님) ===== */
 function join(c){
-  if(!window.Peer)return;
+  if(!window.Peer&&!window.mqtt)return;
   myNm=getNick();if(!myNm)return;
   if(!/^[A-Z]{4}$/.test(c))return err('코드 4글자를 입력하세요');
   err('입장 중…');
-  if(peer){try{peer.destroy()}catch(e){}peer=null}
-  const p=new Peer(ICE);
-  let done=false;
-  const fail=t=>{if(!done){done=true;try{p.destroy()}catch(e){}if(rj>0)autoRe(c);else err(t)}};
-  const to=setTimeout(()=>fail('연결이 오래 걸려요. 같은 와이파이에 접속하거나 다시 시도해 주세요'),15000);
-  p.on('open',id=>{
-    myId=id;
-    const cn=p.connect(PFX+c.toLowerCase(),{reliable:true});
-    cn.on('open',()=>{clearTimeout(to);done=true;rj=0;peer=p;conn=cn;code=c;isHost=false;setHash(c);err('');$('wcode').textContent=c;cn.send({t:'hello',nm:myNm});keepAwake();});
-    cn.on('data',d=>{let m=d;if(typeof m==='string'){try{m=JSON.parse(m)}catch(e){return}}if(m&&m.t==='st'){view=m.g;lobby=Array.isArray(m.lobby)?m.lobby:[];render()}else if(m&&m.t==='emo'&&typeof m.p==='string'&&m.p!==myId&&Number.isInteger(m.e))showEmo(m.p,m.e)});
-    cn.on('close',lost);
-  });
-  p.on('error',e=>{if(e.type==='peer-unavailable'){clearTimeout(to);fail('방을 찾을 수 없어요. 코드를 확인하거나, 방장이 카톡 등 다른 앱으로 나가 있으면 방장이 사이트로 돌아온 뒤 다시 입장해 주세요')}else if(!done){clearTimeout(to);fail('연결에 실패했어요. 다시 시도해 주세요')}});
+  if(peer){killPeer(peer);peer=null}relEnd();
+  let done=false,pf=!window.Peer,rf=false,rs=false,p=null,msg='연결에 실패했어요. 다시 시도해 주세요';
+  const giveUp=()=>{if(done||!(pf&&rf))return;done=true;clearTimeout(to);if(rj>0)autoRe(c);else err(msg)};
+  const to=setTimeout(()=>{if(done)return;pf=rf=true;killPeer(p);relEnd();msg='연결이 오래 걸려요. 네트워크(와이파이↔데이터)를 바꾸거나 잠시 후 다시 시도해 주세요';giveUp()},26000);
+  const win=(cn,pp,id)=>{clearTimeout(to);done=true;rj=0;peer=pp;conn=cn;code=c;isHost=false;myId=id;setHash(c);err('');$('wcode').textContent=c;keepAwake()};
+  const startRelay=()=>{if(rs||done)return;rs=true;if(!done)err('입장 중… (우회 연결 시도)');
+    relayJoin(c,{ok:(vc,rid)=>{if(done){relEnd();return}killPeer(p);win(vc,null,rid);vc.on('data',gData);vc.on('close',lost)},fail:()=>{rf=true;giveUp()}})};
+  if(window.Peer){
+    p=new Peer(ICE);
+    p.on('open',id=>{
+      const cn=p.connect(PFX+c.toLowerCase(),{reliable:true});
+      cn.on('open',()=>{if(done){try{cn.close()}catch(e){}return}relEnd();win(cn,p,id);cn.send({t:'hello',nm:myNm})});
+      cn.on('data',gData);
+      cn.on('close',()=>{if(conn===cn)lost()});
+    });
+    p.on('error',e=>{if(done)return;pf=true;if(e.type==='peer-unavailable')msg='방을 찾을 수 없어요. 코드를 확인하거나, 방장이 카톡 등 다른 앱으로 나가 있으면 방장이 사이트로 돌아온 뒤 다시 입장해 주세요';startRelay();giveUp()});
+  }
+  setTimeout(startRelay,window.Peer?5000:0);
 }
 let rj=0;function lost(){if(!code||isHost)return;const c=code;cleanup();$('code').value=c;show('intro');autoRe(c)}
 function autoRe(c){if(rj>=10){rj=0;err('방장과 연결이 끊겼어요. 방장이 사이트 화면으로 돌아오면 입장을 다시 눌러 주세요');return}rj++;err('방장과 연결이 끊겨 다시 연결하는 중… ('+rj+'/10)');setTimeout(()=>{if(!code)join(c)},3000)}
 function killPeer(x){try{if(x){x.removeAllListeners&&x.removeAllListeners('disconnected');x.destroy()}}catch(e){}}
-function cleanup(){clearTimeout(ht);killPeer(peer);peer=null;conn=null;conns={};code='';G=null;view=null;lobby=[];isHost=false;lastS=-1;try{wake&&wake.release()}catch(e){}}
+function cleanup(){clearTimeout(ht);relEnd();hostRelEnd();killPeer(peer);peer=null;conn=null;conns={};code='';G=null;view=null;lobby=[];isHost=false;lastS=-1;try{wake&&wake.release()}catch(e){}}
 function leave(){cleanup();setHash('');err('');show('intro')}
 function setHash(c){try{history.replaceState(null,'',location.pathname+location.search+(c?'#'+c:''))}catch(e){}}
 
