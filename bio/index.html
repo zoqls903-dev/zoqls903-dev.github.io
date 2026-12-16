@@ -654,7 +654,7 @@ return{toggle,btn,upd}})();
 }
 
 /* ===== 학습 리포트 · 질문하기 ===== */
-let AKC=null,AKW=[];const WC_K='bio-wcnt',AK_K='bio-ask',REP_T='dpq-rep/bio-k7Qx29vLmA4pZr';let repT=null;
+var AKC=null,AKW=[],WC_K='bio-wcnt',AK_K='bio-ask',REP_T='dpq-rep/bio-k7Qx29vLmA4pZr',repT=null;
 function wcAdd(th,q,ok){const w=jget(WC_K,{});const x=w[q.q]||(w[q.q]=[0,0,th]);ok?x[1]++:x[0]++;x[2]=th;try{localStorage.setItem(WC_K,JSON.stringify(w))}catch(e){}clearTimeout(repT);repT=setTimeout(sendRep,4000)}
 function sendRep(){if(!window.mqtt){setTimeout(sendRep,3000);return}const w=jget(WC_K,{}),s=jget(ST_K,{}),wn=jget(WN_K,[]),ak=jget(AK_K,[]);
  const it=Object.entries(w).filter(([k,v])=>v[0]>0).sort((a,b)=>b[1][0]-a[1][0]).slice(0,200).map(([k,v])=>[k.slice(0,180),v[0],v[1],v[2]]);
