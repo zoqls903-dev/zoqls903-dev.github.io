@@ -962,6 +962,10 @@ loadRank(true);
 /* ===== BGM (자체 제작 신스 음악) ===== */
 const BGM=(()=>{let ctx=null,mst=null,nb=null,on=true,mode='',nt=0,step=0,tmr=null,unl=false;
 try{on=localStorage.getItem('bgm')!=='0'}catch(e){}
+/* 유튜브 공식 음원 임베드: 첫 화면·대기방 = KMFDM - Megalomaniac (KMFDM - Topic), 데스매치 = IDIOTAPE - Melodie (IDIOTAPE 공식) */
+const YV={lobby:'C-da7_6sx_c',dm:'emoadwiK4TM'};let yp=null,yr=false,yw='',ycur='';
+function ytSet(v){yw=v||'';if(!yr)return;try{if(!yw){const st=yp.getPlayerState();if(st===1||st===3)yp.pauseVideo();return}if(ycur!==yw){ycur=yw;yp.loadPlaylist({playlist:[yw],index:0,startSeconds:0});yp.setLoop(true);return}const st=yp.getPlayerState();if(st!==1&&st!==3)yp.playVideo()}catch(e){}}
+(()=>{const d=document.createElement('div');d.id='bgmyt';d.style.cssText='position:fixed;left:-400px;top:0;width:200px;height:120px;opacity:0;pointer-events:none';document.body.appendChild(d);const pv=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{pv&&pv()}catch(e){}yp=new YT.Player('bgmyt',{playerVars:{autoplay:0,controls:0,playsinline:1,rel:0},events:{onReady:()=>{yr=true;try{yp.setVolume(50)}catch(e){}ytSet(yw)},onStateChange:e=>{if(e.data===0&&yw){try{yp.seekTo(0);yp.playVideo()}catch(x){}}}}})};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)})();
 const N=m=>440*Math.pow(2,(m-69)/12);
 function init(){if(ctx)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ctx=ac;mst=ctx.createGain();mst.gain.value=0;mst.connect(ctx.destination);const L=ctx.sampleRate;nb=ctx.createBuffer(1,L,L);const d=nb.getChannelData(0);for(let i=0;i<L;i++)d[i]=Math.random()*2-1}
 function note(t,f,dur,type,v,o){o=o||{};const s=ctx.createOscillator(),g=ctx.createGain();s.type=type;s.frequency.setValueAtTime(f,t);if(o.sw)s.frequency.exponentialRampToValueAtTime(o.sw,t+o.swt);let n=s;if(o.lp){const fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;fl.Q.value=o.q||1;s.connect(fl);n=fl}n.connect(g);g.connect(mst);const a=o.att||.008;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(dur,a+.02));s.start(t);s.stop(t+dur+.05)}
@@ -981,12 +985,12 @@ function dm(st,t,sp){const bar=st>>4,b=st&15,c=CH[bar&3],build=(st&63)>=56;
  const ar=[0,1,2,1,2,0,1,2][b&7];note(t,N(c[ar]+12+((b&8)?12:0)),sp*.8,'square',.018,{lp:2600});
  const h=HOOK[b];if(h>0&&(bar&2))note(t,N(h),sp*1.7,'sawtooth',.03,{lp:3200,q:3})}
 function tick(){if(!ctx||!mode)return;const sp=60/(mode==='dm'?128:72)/4;if(nt<ctx.currentTime)nt=ctx.currentTime+.05;while(nt<ctx.currentTime+.25){try{(mode==='dm'?dm:calm)(step,nt,sp)}catch(e){}nt+=sp;step=(step+1)&63}}
-function set(m){if(!on||!unl||document.hidden)m='';if(m===mode)return;mode=m;if(!ctx){if(!m)return;init()}const n=ctx.currentTime;mst.gain.cancelScheduledValues(n);mst.gain.setValueAtTime(mst.gain.value,n);if(!m){mst.gain.linearRampToValueAtTime(0,n+.4);return}if(ctx.state==='suspended')ctx.resume();step=0;nt=n+.12;mst.gain.linearRampToValueAtTime(m==='dm'?.85:.75,n+1.5);if(!tmr)tmr=setInterval(tick,40)}
-function want(){try{const g=view;if(code&&g&&g.seats&&(g.ph==='q'||g.ph==='rev')&&g.qi>=g.n-3)return 'dm'}catch(e){}return 'calm'}
+function set(m){if(!on||!unl||document.hidden)m='';ytSet(m==='yt'?YV.lobby:m==='ytdm'?YV.dm:'');if(m==='yt'||m==='ytdm')m='';if(m===mode)return;mode=m;if(!ctx){if(!m)return;init()}const n=ctx.currentTime;mst.gain.cancelScheduledValues(n);mst.gain.setValueAtTime(mst.gain.value,n);if(!m){mst.gain.linearRampToValueAtTime(0,n+.4);return}if(ctx.state==='suspended')ctx.resume();step=0;nt=n+.12;mst.gain.linearRampToValueAtTime(m==='dm'?.85:.75,n+1.5);if(!tmr)tmr=setInterval(tick,40)}
+function want(){const sid=(document.querySelector('.scr.on')||{}).id;if(sid==='intro'||sid==='wait')return 'yt';try{const g=view;if(code&&g&&g.seats&&(g.ph==='q'||g.ph==='rev')&&g.qi>=g.n-3)return 'ytdm'}catch(e){}return 'calm'}
 function btn(){const b=document.getElementById('bgmb');if(b){b.textContent=on?'🔊 BGM':'🔇 BGM';b.classList.toggle('off',!on)}}
 function upd(){set(want())}
 function toggle(){on=!on;try{localStorage.setItem('bgm',on?'1':'0')}catch(e){}btn();unl=true;upd()}
-document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#bgmb'))return;if(!unl){unl=true;upd()}},true);
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#bgmb'))return;unl=true;upd()},true);
 document.addEventListener('visibilitychange',upd);
 setInterval(upd,400);
 return{toggle,btn,upd}})();
