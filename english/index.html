@@ -168,6 +168,7 @@ input:focus{border-color:var(--red)}
 .ch{position:relative}.stk{position:absolute;top:-9px;right:-4px;font-size:10px;font-weight:900;background:#ff6a00;color:#fff;border-radius:999px;padding:1px 5px}
 #mine{margin-top:auto;text-align:center;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--dim)}
 #qs{text-align:center;min-height:0}#qs:empty{display:none}.say{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;color:var(--ink)}.opt{display:flex;gap:6px}.opt>button[data-k]{flex:1}#ans .opt .say{flex:none;width:50px;min-height:52px;border-radius:12px;justify-content:center;padding:0;font-size:20px}.nx{margin-top:10px;height:50px}.wn{padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}.wn:first-child{border-top:0}.wn .wq{font-weight:700}.wn .wa{color:#7ee2a8;font-weight:800}.wn .we{color:var(--dim);font-size:12.5px}.stt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;padding:4px 0}.stt b{display:block;font:22px Jua;color:var(--red)}.stt span{font-size:11.5px;color:var(--dim)}.cheer{text-align:center;font-size:13.5px;padding:6px 4px 2px}
+#cpm{position:fixed;inset:0;z-index:1000;background:rgba(10,10,25,.82);display:none;align-items:center;justify-content:center;padding:16px}.cpw{width:min(380px,100%);display:grid;gap:8px;max-height:100%;overflow:auto}.cpw img{width:100%;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}.cph{text-align:center;font:24px Jua;color:#ffd54a}.cpb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cpb .btn{height:48px;font-size:16px}.tst{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:1001;background:#2b2f5a;border:1px solid var(--red);color:#fff;padding:12px 16px;border-radius:14px;font-weight:700;font-size:14px;text-align:center;width:max-content;max-width:90vw;box-shadow:0 6px 24px rgba(0,0,0,.4)}.att{text-align:center;padding:8px 4px 10px;font-size:15px;font-weight:700}.att b{font:24px Jua;color:#ffd54a}.att small{display:block;font-weight:500;font-size:12px;color:var(--dim);margin-top:2px;line-height:1.5}.cpl{display:grid;gap:6px;margin:4px 0 8px}.cplh{font-size:13px;font-weight:800}.cpi{text-align:left;background:linear-gradient(90deg,#4a3a20,#2a2440);border:1px solid #8a6d2a;border-radius:10px;padding:9px 12px;font-weight:800;font-size:14px}.cpi small{color:var(--dim);font-weight:500;font-size:11.5px;margin-left:4px}
 #mine b{display:block;font:34px "Jua";color:var(--me)}
 </style>
 <section id="game" class="scr">
@@ -544,7 +545,7 @@ $('lens').onclick=e=>{const b=e.target.closest('button');if(b){nQ=+b.dataset.n;i
 $('go').onclick=()=>{if(isHost)startGame()};
 function renderEnd(g){
   show('end');
-  if(g.s!==lastS){lastS=g.s;rkEnd(g);tone(392,.2,'triangle');setTimeout(()=>tone(523,.2,'triangle'),180);setTimeout(()=>tone(784,.4,'triangle'),360)}
+  if(g.s!==lastS){lastS=g.s;rkEnd(g);setTimeout(attEnd,900);tone(392,.2,'triangle');setTimeout(()=>tone(523,.2,'triangle'),180);setTimeout(()=>tone(784,.4,'triangle'),360)}
   const r=g.seats.map((s,i)=>({nm:s.nm,sc:g.sc[i]|0,i})).sort((a,b)=>b.sc-a.sc);
   const top=r.filter(x=>x.sc===r[0].sc);
   $('win').textContent=top.length>1?'공동 우승':`${r[0].nm} 우승`;
@@ -570,10 +571,44 @@ function logAns(th,q,ok){const s=jget(ST_K,{});const x=s[th]||(s[th]={n:0,c:0});
  const a=q.t==='mc'?q.o[q.a]:q.a;let w=jget(WN_K,[]).filter(z=>z&&z.q!==q.q);if(!ok){w.unshift({q:q.q,a,e:q.e,th});GW.push({q:q.q,a,e:q.e})}try{localStorage.setItem(WN_K,JSON.stringify(w.slice(0,300)))}catch(e){}}
 function wnHTML(L,empty){if(!L.length)return '<div class="rkemp">'+empty+'</div>';return L.map(z=>'<div class="wn"><div class="wq">'+esc(z.q)+(engQ(z.q)?' <button type="button" class="say" data-say="'+esc(engQ(z.q))+'" style="padding:2px 10px;font-size:13px">🔊</button>':'')+'</div><div>정답: <span class="wa">'+esc(z.a)+'</span>'+(hasEn(z.a)?' <button type="button" class="say" data-say="'+esc(z.a)+'" style="padding:2px 10px;font-size:13px">🔊</button>':'')+'</div><div class="we">'+esc(z.e)+'</div></div>').join('')}
 function statHTML(){const s=jget(ST_K,{});let n=0,c=0;for(const k in TH){if(s[k]){n+=s[k].n;c+=s[k].c}}const days=(s.days||[]).length,w=jget(WN_K,[]).length;
- if(!n)return '<div class="rkemp">아직 기록이 없어요. 첫 문제부터 같이 가봐요! 🌱</div>';
+ if(!n)return '<div class="att">🔥 연속 출석 <b>'+streak()+'일</b><small>하루 한 판 끝까지 풀면 출석! 7일 연속이면 ☕ 커피쿠폰, 30일 연속이면 🍗 치킨쿠폰이 나와요</small></div><div class="rkemp">첫 문제부터 같이 가봐요! 🌱</div>';
  const p=Math.round(c/n*100);const lv=Object.keys(TH).map(k=>s[k]&&s[k].n?TH[k]+' '+Math.round(s[k].c/s[k].n*100)+'%':'').filter(Boolean).join(' · ');
  const ch=p>=85?'이 정도면 영어왕 자격 충분! 👑':p>=65?'실력이 눈에 띄게 늘고 있어요! 🎉':p>=40?'꾸준함이 최고의 재능이에요 🌱':'틀리면서 느는 거예요. 오늘도 잘했어요 💪';
- return '<div class="stt"><div><b>'+days+'일</b><span>공부한 날</span></div><div><b>'+n+'</b><span>푼 문제</span></div><div><b>'+p+'%</b><span>정답률</span></div></div><div class="cheer">'+ch+'</div><div class="cheer" style="color:var(--dim);font-size:12px">'+esc(lv)+(w?' · 오답노트 '+w+'개':'')+'</div>'}
+ const sk=streak(),nx=7-sk%7,nc=30-sk%30;return '<div class="att">🔥 연속 출석 <b>'+sk+'일</b><small>☕ 커피쿠폰까지 '+nx+'일 · 🍗 치킨쿠폰까지 '+nc+'일<br>하루 한 판 끝까지 풀면 출석!</small></div>'+cpList()+'<div class="stt"><div><b>'+days+'일</b><span>공부한 날</span></div><div><b>'+n+'</b><span>푼 문제</span></div><div><b>'+p+'%</b><span>정답률</span></div></div><div class="cheer">'+ch+'</div><div class="cheer" style="color:var(--dim);font-size:12px">'+esc(lv)+(w?' · 오답노트 '+w+'개':'')+'</div>'}
+const AT_K='eng-att',CP_K='eng-coupons';
+const dkey=x=>x.toLocaleDateString('sv');const today=()=>dkey(new Date());
+function streak(){const d=new Set(jget(AT_K,[]));let n=0;const x=new Date();if(!d.has(dkey(x)))x.setDate(x.getDate()-1);while(d.has(dkey(x))){n++;x.setDate(x.getDate()-1)}return n}
+function checkIn(){const d=jget(AT_K,[]),td=today();if(d.includes(td))return null;d.push(td);try{localStorage.setItem(AT_K,JSON.stringify(d.slice(-500)))}catch(e){}
+ const s=streak(),got=[],cps=jget(CP_K,[]);if(s%7===0)got.push({k:'coffee',s});if(s%30===0)got.push({k:'chicken',s});
+ got.forEach(g=>{g.id=Math.random().toString(36).slice(2,8).toUpperCase();g.d=td;g.nm=(myNm||'뚜네').slice(0,10);cps.unshift(g)});try{localStorage.setItem(CP_K,JSON.stringify(cps.slice(0,200)))}catch(e){}return{s,got}}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+async function cpImg(c){try{await Promise.all([document.fonts.load('40px Jua'),document.fonts.load('60px "Great Vibes"')])}catch(e){}
+ const W=720,H=1040,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),cof=c.k==='coffee';
+ const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,cof?'#8a5a44':'#ffb347');gr.addColorStop(1,cof?'#2e1d16':'#e8432d');x.fillStyle=gr;x.fillRect(0,0,W,H);
+ x.globalAlpha=.12;x.fillStyle='#fff';x.font='40px Jua';for(let i=0;i<14;i++)x.fillText(cof?'☕':'🍗',(i*137)%W,(i*211)%H);x.globalAlpha=1;
+ x.fillStyle='#fff8ef';rr(x,48,70,W-96,H-140,40);x.fill();
+ const cutY=760;x.fillStyle=cof?'#5a3b2e':'#f2603a';x.beginPath();x.arc(48,cutY,28,0,7);x.arc(W-48,cutY,28,0,7);x.fill();
+ x.setLineDash([14,12]);x.strokeStyle='#d9cbb8';x.lineWidth=3;x.beginPath();x.moveTo(90,cutY);x.lineTo(W-90,cutY);x.stroke();x.setLineDash([]);
+ x.textAlign='center';x.fillStyle=cof?'#8a5a44':'#e8432d';x.font='76px "Great Vibes"';x.fillText('Coupon',W/2,170);
+ x.font='150px serif';x.fillText(cof?'☕':'🍗',W/2,345);
+ x.fillStyle='#2b2238';x.font='74px Jua';x.fillText(cof?'커피 쿠폰':'치킨 쿠폰',W/2,455);
+ x.fillStyle='#ff6f91';x.font='36px Jua';x.fillText(c.nm+'님 '+c.s+'일 연속 출석 달성!',W/2,520);
+ x.fillStyle='#4a4560';x.font='32px Jua';(cof?['이 쿠폰을 보여주면','원하는 커피 한 잔 사드립니다 💕']:['이 쿠폰을 보여주면','치킨 한 마리 무조건 사드립니다 💕']).forEach((l,i)=>x.fillText(l,W/2,600+i*48));
+ x.fillStyle='#8f8a9e';x.font='24px Jua';x.fillText('※ 영어 공부 열심히 한 사람만 받을 수 있음',W/2,712);
+ x.fillStyle='#2b2238';x.font='30px Jua';x.fillText('사용처: 남자친구 (무조건 사줘야 함)',W/2,835);
+ x.fillStyle='#8f8a9e';x.font='24px Jua';x.fillText('발행일 '+c.d+'  ·  No. '+c.id,W/2,885);
+ x.fillStyle='#3b2f7a';x.font='34px Jua';x.fillText('영어왕 뚜네',W/2-38,945);x.fillStyle='#e0a800';x.font='52px "Great Vibes"';x.fillText('Lee',W/2+100,948);
+ return cv.toDataURL('image/jpeg',.92)}
+async function cpShare(c){const url=await cpImg(c);const nm='coupon-'+c.k+'-'+c.id+'.jpg';try{const b=await (await fetch(url)).blob();const f=new File([b],nm,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:(c.k==='coffee'?'☕ 커피':'🍗 치킨')+' 쿠폰 도착! '+c.s+'일 연속 영어 공부했어요. 사주세요 💕'});return}}catch(e){if(e&&e.name==='AbortError')return}cpSave(url,nm)}
+function cpSave(url,nm){const a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove()}
+async function showCp(c,head){const url=await cpImg(c);let m=document.getElementById('cpm');if(!m){m=document.createElement('div');m.id='cpm';document.body.appendChild(m)}
+ m.innerHTML='<div class="cpw">'+(head?'<div class="cph">'+esc(head)+'</div>':'')+'<img src="'+url+'" alt="쿠폰"><button class="btn red" id="cpS">💌 남친에게 보내기</button><div class="cpb"><button class="btn ghost" id="cpD">💾 이미지 저장</button><button class="btn ghost" id="cpX">닫기</button></div></div>';
+ m.style.display='flex';$('cpS').onclick=()=>cpShare(c);$('cpD').onclick=()=>cpSave(url,'coupon-'+c.k+'-'+c.id+'.jpg');$('cpX').onclick=()=>{m.style.display='none'};
+ if(head){tone(523,.15,'triangle');setTimeout(()=>tone(659,.15,'triangle'),150);setTimeout(()=>tone(1046,.35,'triangle'),300)}}
+function toast(s){const d=document.createElement('div');d.className='tst';d.textContent=s;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+function attEnd(){if(mySeat()<0)return;const r=checkIn();if(!r)return;drawRank();if(r.got.length){showCp(r.got[r.got.length-1],'🎉 '+r.s+'일 연속 출석! 쿠폰 도착!')}else{const nx=7-r.s%7;toast('✅ 오늘 출석 완료! 🔥 연속 '+r.s+'일 · 커피쿠폰까지 '+nx+'일')}}
+function cpList(){const L=jget(CP_K,[]);if(!L.length)return '';return '<div class="cpl"><div class="cplh">🎁 내 쿠폰함 ('+L.length+')</div>'+L.map((c,i)=>'<button type="button" class="cpi" data-cp="'+i+'">'+(c.k==='coffee'?'☕ 커피':'🍗 치킨')+' 쿠폰 <small>'+esc(c.d)+' · '+c.s+'일 연속</small></button>').join('')+'</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cp]');if(b){const c=jget(CP_K,[])[+b.dataset.cp];if(c)showCp(c,'')}});
 function recordGame(g){}
 function drawRank(){const a=$('rkI');if(a)a.innerHTML=showWN?wnHTML(jget(WN_K,[]),'오답노트가 비어 있어요. 완벽해요! ✨'):statHTML();const mb=$('rkMore');if(mb)mb.textContent=showWN?'공부 기록 보기':'오답노트 보기 ('+jget(WN_K,[]).length+')';
  const w=$('rkW');if(w)w.innerHTML=statHTML();const e=$('rkE');if(e)e.innerHTML=wnHTML(GW,'이번 판은 전부 맞혔어요! 대단해요 🎉')}
