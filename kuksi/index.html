@@ -26,6 +26,7 @@ input:focus{border-color:var(--red)}
 .err{color:#ff7d8a;min-height:22px;font-size:14px;text-align:center;margin-top:8px}
 #intro>.ksdd,#intro>.ksstamp{width:max-content;max-width:100%}#intro>.mascot{width:min(170px,44vw)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.subm{display:block;width:100%;margin-top:10px}.subm:disabled{opacity:.45}
 </style>
 <style>#bgmb{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:999;background:rgba(10,4,6,.78);color:#fff;border:1px solid rgba(224,24,45,.6);border-radius:999px;padding:7px 12px;font:700 12px/1 system-ui,sans-serif;min-height:0;width:auto;box-shadow:0 2px 10px rgba(0,0,0,.5)}#bgmb.off{opacity:.55;border-color:#555}body>section{padding-bottom:calc(58px + env(safe-area-inset-bottom))}</style>
 <style>
@@ -827,7 +828,7 @@ function reveal(){
   phase('rev',G.th==='real'||G.th==='hell'?15000:G.th==='dent'?10000:(q.t==='sa'?7500:6500),nextQ,{pk:ANS.map(a=>a?a.k:-1),add,bn,bt,cb,brk});
 }
 function input(i,t,k){
-  if(!G||!G.seats||i<0||i>=G.seats.length||t!=='a'||G.ph!=='q'||ANS[i])return;
+  if(!G||!G.seats||i<0||i>=G.seats.length||t!=='a'||G.ph!=='q'||(ANS[i]&&ANS[i].k===k))return;
   ANS[i]={k,left:hostDL-Date.now()};G.done[i]=true;
   if(ANS.every(Boolean))return reveal();
   pub();
@@ -837,17 +838,29 @@ function input(i,t,k){
 const mySeat=()=>view&&view.seats?view.seats.findIndex(s=>s.p===myId):-1;
 let myK=-1;
 function send(o){if(isHost)return;try{conn&&conn.open&&conn.send(o)}catch(e){}}
+let PK={s:-1,k:-1};
 $('ans').addEventListener('pointerdown',e=>{
   const b=e.target.closest('button[data-k]');const g=view,i=mySeat();
-  if(!b||!g||g.ph!=='q'||i<0||g.done[i]||myA===g.s)return;
-  myA=g.s;myK=+b.dataset.k;vib();tone(660,.06,'sine',.05);
+  if(!b||!g||g.ph!=='q'||i<0)return;
+  const k=+b.dataset.k;
+  if(g.seats.length===1){if(g.done[i])return;PK={s:g.s,k};vib();tone(660,.06,'sine',.05);render();return}
+  if(g.done[i]&&myK===k)return;
+  myA=g.s;myK=k;vib();tone(660,.06,'sine',.05);
+  render();
+  if(isHost)input(i,'a',myK);else send({t:'a',s:g.s,k:myK});
+});
+$('ans').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sub]');if(!b)return;const g=view,i=mySeat();
+  if(!g||g.ph!=='q'||i<0||g.done[i]||PK.s!==g.s||PK.k<0)return;
+  myA=g.s;myK=PK.k;vib();tone(880,.08,'sine',.05);
   render();
   if(isHost)input(i,'a',myK);else send({t:'a',s:g.s,k:myK});
 });
 $('ans').addEventListener('submit',e=>{
   e.preventDefault();const g=view,i=mySeat(),inp=$('sa');
-  if(!g||g.ph!=='q'||i<0||g.done[i]||myA===g.s||!inp)return;
+  if(!g||g.ph!=='q'||i<0||!inp||(g.seats.length===1&&g.done[i]))return;
   const v=inp.value.trim().slice(0,20);if(!v){inp.focus();return}
+  if(g.done[i]&&v===myK)return;
   myA=g.s;myK=v;vib();tone(660,.06,'sine',.05);inp.blur();
   render();
   if(isHost)input(i,'a',v);else send({t:'a',s:g.s,k:v});
@@ -870,11 +883,12 @@ function render(){
   $('q').textContent=q.q;if(rev&&me>=0&&KLG!==g.sd+'-'+g.qi){KLG=g.sd+'-'+g.qi;kLog(g.th,q,right(q,g.pk[me]),g.pk[me])}$('q').classList.toggle('long',g.th==='real'||g.th==='hell');$('ans').classList.toggle('long',g.th==='real'||g.th==='hell');
   if(q.t==='mc'){
     $('ans').dataset.key='';
-    const mk=rev&&me>=0?g.pk[me]:(me>=0&&g.done[me]?myK:-1);
+    const solo=g.seats.length===1;const mk=rev&&me>=0?g.pk[me]:(me>=0&&g.done[me]?myK:(solo&&PK.s===g.s?PK.k:-1));
     $('ans').innerHTML=q.o.map((o,k)=>{
       const cls=[rev&&k===q.a?'ok':'',rev&&k===mk&&k!==q.a?'no':'',k===mk?'mine':''].join(' ');
       const who=rev?g.seats.map((s,i)=>g.pk[i]===k?`<i style="background:${COL[i]}" title="${esc(s.nm)}"></i>`:'').join(''):'';
-      return `<button data-k="${k}" class="${cls}" ${g.ph!=='q'||(me>=0&&g.done[me])||me<0?'disabled':''}><span>${k+1}</span>${esc(o)}<em class="who">${who}</em></button>`}).join('')+(rev?`<div class="exp"><b>해설</b>${esc(q.e)}</div>`:'');
+      return `<button data-k="${k}" class="${cls}" ${g.ph!=='q'||(solo&&me>=0&&g.done[me])||me<0?'disabled':''}><span>${k+1}</span>${esc(o)}<em class="who">${who}</em></button>`}).join('')+(rev?`<div class="exp"><b>해설</b>${esc(q.e)}</div>`:'');
+    if(solo&&g.ph==='q'&&me>=0&&!g.done[me])$('ans').insertAdjacentHTML('beforeend','<button type="button" class="btn red subm" data-sub="1" '+(PK.s===g.s&&PK.k>=0?'':'disabled')+'>제출 ✔</button>');
   }else if(!rev){
     const key=g.sd+'-'+g.qi;
     if($('ans').dataset.key!==key){
@@ -883,15 +897,15 @@ function render(){
       if(me>=0)setTimeout(()=>{try{$('sa').focus()}catch(e){}},50);
     }
     const sent=me>=0&&g.done[me],inp=$('sa');
-    if(inp){inp.disabled=sent||me<0;inp.nextElementSibling.disabled=sent||me<0;if(sent&&typeof myK==='string')inp.value=myK}
-    $('ans').querySelector('.sanote').textContent=sent?'제출 완료! 다른 사람을 기다리는 중…':'띄어쓰기는 상관없어요';
+    if(inp){const lock=me<0||(sent&&g.seats.length===1);inp.disabled=lock;inp.nextElementSibling.disabled=lock;if(lock&&sent&&typeof myK==='string')inp.value=myK}
+    $('ans').querySelector('.sanote').textContent=sent?(g.seats.length>1?'제출 완료! 모두 제출하기 전까지 고쳐서 다시 낼 수 있어요':'제출 완료!'):'띄어쓰기는 상관없어요';
   }else{
     $('ans').dataset.key='';
     $('ans').innerHTML=`<div class="sar"><div class="sak">정답</div><div class="saa">${esc(q.a)}</div></div>`+g.seats.map((s,i)=>{const v=typeof g.pk[i]==='string'?g.pk[i]:'';const ok=right(q,v);return `<div class="sap ${ok?'ok':'no'}" style="--c:${COL[i]}"><i></i><b>${esc(s.nm)}</b><span>${v?esc(v):'(미제출)'}</span><em>${ok?'+'+(g.add[i]|0):'✗'}</em></div>`}).join('')+`<div class="exp"><b>해설</b>${esc(q.e)}</div>`;
   }
   const nd=g.done.filter(Boolean).length;
   let st='';
-  if(g.ph==='q')st=me<0?'관전 중':g.done[me]?`${q.t==='sa'?'제출':'선택'} 완료 · ${nd}/${g.seats.length}명`:(q.t==='sa'?'정답을 입력하세요!':'정답을 고르세요!');
+  if(g.ph==='q')st=me<0?'관전 중':g.done[me]?`${q.t==='sa'?'제출':'선택'} 완료 · ${nd}/${g.seats.length}명${g.seats.length>1?' · 모두 고르기 전까지 바꿀 수 있어요':''}`:(q.t==='sa'?'정답을 입력하세요!':(g.seats.length===1?'보기를 고르고 제출을 누르세요!':'정답을 고르세요!'));
   else if(rev)st=me<0?'정답 공개':g.add[me]?bonusTxt(g,me):(g.pk[me]===-1||g.pk[me]==='')?'시간초과':'오답';
   if(g.ph==='rev'&&g.brk&&g.brk.length)st+=' · 💥 '+g.brk.map(x=>x[0]+' '+x[1]+'연속 끊김!').join(', ');
   $('status').textContent=st;
