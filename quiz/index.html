@@ -106,6 +106,13 @@ body[data-th=hg] .bar i{background:linear-gradient(90deg,#c0390b,#ffb347)}
 body[data-th=hg] #game::before{content:'🏹 판엠 헝거게임 · 승산이 늘 당신 편이길 🔥';text-align:center;font:15px "Black Han Sans",sans-serif;color:#ff9a3c;letter-spacing:.02em}
 body[data-th=hg] #end{background:radial-gradient(100% 50% at 50% 0%,#4a1a06,transparent 70%)}
 body[data-th=hg] #end .k{color:var(--red)}
+body[data-th] #ans button.mine:not(.red){border:2px solid var(--me,#3d8bff);background:color-mix(in srgb,var(--me,#3d8bff) 30%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--me,#3d8bff) 45%,transparent),0 0 16px color-mix(in srgb,var(--me,#3d8bff) 55%,transparent);transform:scale(1.015)}
+body[data-th] #ans button.mine:not(.red) span{color:var(--ink)}
+body[data-th=hp] #ans button.ok:not(.red),body[data-th=hg] #ans button.ok:not(.red){background:#16402a;border-color:#3fcf7f}
+body[data-th=hp] #ans button.no:not(.red),body[data-th=hg] #ans button.no:not(.red){background:#4a1018;border-color:#e0444f}
+body[data-th] #ans button.ok.mine:not(.red){border-color:#25c46c}
+body[data-th=hp] #ans button.ok.mine:not(.red),body[data-th=hg] #ans button.ok.mine:not(.red){background:#16402a}
+body[data-th=maple] #ans button.ok.mine:not(.red),body[data-th=myth] #ans button.ok.mine:not(.red){background:#c9f5d6}
 </style>
 </head>
 <body>
