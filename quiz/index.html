@@ -52,7 +52,7 @@ body[data-th]{transition:background .4s}
 body[data-th=maple]{color-scheme:light;--bg:#cfefff;--card:#fffaf0;--line:#f0c38e;--ink:#3b2a1a;--dim:#8a6a4a;--red:#ff7a12;--deep:#ffe2c2;background:linear-gradient(#7fd0ff 0%,#cdeeff 50%,#c9ef9a 88%,#8fd36a 100%) fixed}
 body[data-th=maple] #q,body[data-th=maple] #win,body[data-th=maple] .d,body[data-th=maple] .thbox b,body[data-th=maple] .ch .n,body[data-th=maple] .ths button,body[data-th=maple] .btn,body[data-th=maple] #status,body[data-th=maple] .rk .p{font-family:Jua,"Black Han Sans",sans-serif}
 body[data-th=maple] #q{color:#5a3200;text-shadow:0 2px 0 #fff}
-body[data-th=maple] #ans button{border-width:2px;border-radius:18px;box-shadow:0 4px 0 #f0c38e}
+body[data-th=maple] #ans button:not(.red){border-width:2px;border-radius:18px;box-shadow:0 4px 0 #f0c38e}
 body[data-th=maple] #ans button.ok{background:#c9f5d6;border-color:#25c46c}body[data-th=maple] #ans button.no{background:#ffd9d4;border-color:#ff5a3c}
 body[data-th=maple] .rk .s{background:#c9f5d6;color:#13753e}body[data-th=maple] .rk .s.x{background:#ffd9d4;color:#c0392b}
 body[data-th=maple] .bar{background:#ffe9cc}body[data-th=maple] .ch{border-radius:16px}
@@ -61,7 +61,7 @@ body[data-th=maple] #end{background:radial-gradient(100% 50% at 50% 0%,#fff6c9,t
 body[data-th=myth]{color-scheme:light;--bg:#f3eee2;--card:#fffdf6;--line:#d6c59a;--ink:#2b2418;--dim:#7d6e52;--red:#a8771f;--deep:#f1e3bf;background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,#f1eadb 55%,#e0d3b2 100%) fixed}
 body[data-th=myth] #q,body[data-th=myth] #win,body[data-th=myth] .d,body[data-th=myth] .thbox b,body[data-th=myth] .ths button,body[data-th=myth] #status{font-family:"Nanum Myeongjo",serif;font-weight:800}
 body[data-th=myth] #q{color:#3a2c10;border-top:2px solid #c9a24a;border-bottom:2px solid #c9a24a;background:linear-gradient(#fffdf6,#f6eedb)}
-body[data-th=myth] #ans button{border-color:#d6c59a;box-shadow:inset 0 0 0 3px #fffdf6,inset 0 0 0 4px #e5d6ae}
+body[data-th=myth] #ans button:not(.red){border-color:#d6c59a;box-shadow:inset 0 0 0 3px #fffdf6,inset 0 0 0 4px #e5d6ae}
 body[data-th=myth] #ans button.ok{background:#dff2dc;border-color:#4a9d55}body[data-th=myth] #ans button.no{background:#f6dcd2;border-color:#b5482b}
 body[data-th=myth] .rk .s{background:#dff2dc;color:#2e6b36}body[data-th=myth] .rk .s.x{background:#f6dcd2;color:#9b3a20}
 body[data-th=myth] .bar{background:#eadfc4}
@@ -71,10 +71,10 @@ body[data-th=myth] #end{background:radial-gradient(100% 50% at 50% 0%,#fff4cc,tr
 body[data-th=hp]{--bg:#0a0d1f;--card:#151a35;--line:#3b3558;--ink:#f3e9cf;--dim:#a99f86;--red:#c9a13b;--deep:#3a2a10;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 33% 8%,#fffa 50%,transparent 52%),radial-gradient(1.5px 1.5px at 58% 22%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 82% 12%,#fffa 50%,transparent 52%),radial-gradient(1px 1px at 90% 34%,#fff8 50%,transparent 52%),radial-gradient(1px 1px at 22% 40%,#fff8 50%,transparent 52%),linear-gradient(#05071a 0%,#121838 55%,#25180c 100%) fixed}
 body[data-th=hp] #q,body[data-th=hp] #win,body[data-th=hp] .d,body[data-th=hp] .thbox b,body[data-th=hp] .ths button,body[data-th=hp] #status{font-family:"Nanum Myeongjo",serif;font-weight:800}
 body[data-th=hp] #q{color:#3a2710;background:linear-gradient(135deg,#f5e6bf,#e3c98f 60%,#d9bb7a);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.5),inset 0 0 30px rgba(120,80,20,.35)}
-body[data-th=hp] #ans button{border-color:#5a4a2a;background:linear-gradient(#171d3b,#11152b)}
+body[data-th=hp] #ans button:not(.red){border-color:#5a4a2a;background:linear-gradient(#171d3b,#11152b)}
 body[data-th=hp] #ans button.ok{background:#16402a;border-color:#3fcf7f}body[data-th=hp] #ans button.no{background:#4a1018;border-color:#c33}
 body[data-th=hp] .bar i{background:linear-gradient(90deg,#8a6a1f,#f3d27a)}
-body[data-th=hp] .red{color:#1a1206;box-shadow:0 10px 36px rgba(201,161,59,.35)}
+body[data-th=hp] .red{color:#1a1206;background:linear-gradient(#f3d27a,#c9a13b);border-color:#f3d27a;box-shadow:0 10px 36px rgba(201,161,59,.35)}
 body[data-th=hp] #game::before{content:'⚡ 호그와트 마법 퀴즈 🪄';text-align:center;font:800 15px "Nanum Myeongjo",serif;color:#e9c766;text-shadow:0 0 10px rgba(233,199,102,.6)}
 body[data-th=hp] #end{background:radial-gradient(100% 50% at 50% 0%,#3a2a10,transparent 70%)}
 body[data-th=hp] #end .k,body[data-th=maple] #end .k,body[data-th=myth] #end .k{color:var(--red)}
