@@ -538,6 +538,7 @@ const COL=['#ff3b4e','#3d8bff','#f5c431','#22c77e','#b45cff','#ff8a1f','#1fd6d6'
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const show=id=>document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+const UID=(()=>{try{let u=localStorage.getItem('dpq-uid');if(!/^[a-z0-9]{10,16}$/.test(u||'')){u=(Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,8)).slice(0,14);localStorage.setItem('dpq-uid',u)}return u}catch(e){return ''}})();
 const PFX='dpquiz-kr-';
 let peer=null,conn=null,conns={},code='',isHost=false,G=null,view=null,lobby=[],myId='',myNm='',t0=0,lastS=-1,ht=null,hostDL=0,nQ=15,th='normal',myA=-1,wake=null;
 
@@ -577,10 +578,10 @@ function create(tries=0){
   err('방 만드는 중…');
   const c=rc();
   const p=new Peer(PFX+c.toLowerCase(),ICE);
-  p.on('open',id=>{peer=p;code=c;isHost=true;myId=id;lobby=[{id,nm:myNm}];conns={};G={ph:'lobby',s:0,n:nQ,th};
+  p.on('open',id=>{peer=p;code=c;isHost=true;myId=id;lobby=[{id,nm:myNm,u:UID}];conns={};G={ph:'lobby',s:0,n:nQ,th};
     setHash(c);err('');$('wcode').textContent=c;keepAwake();hostRelay(c);pub();});
   p.on('connection',onGuest);
-  p.on('error',e=>{if(e.type==='unavailable-id'&&tries<5){p.destroy();create(tries+1)}else if(!peer&&!code){if(window.mqtt){killPeer(p);code=c;isHost=true;myId='h'+Math.random().toString(36).slice(2,10);lobby=[{id:myId,nm:myNm}];conns={};G={ph:'lobby',s:0,n:nQ,th};setHash(c);err('');$('wcode').textContent=c;keepAwake();hostRelay(c);pub()}else err('방을 만들지 못했어요. 잠시 후 다시 시도하세요')}});
+  p.on('error',e=>{if(e.type==='unavailable-id'&&tries<5){p.destroy();create(tries+1)}else if(!peer&&!code){if(window.mqtt){killPeer(p);code=c;isHost=true;myId='h'+Math.random().toString(36).slice(2,10);lobby=[{id:myId,nm:myNm,u:UID}];conns={};G={ph:'lobby',s:0,n:nQ,th};setHash(c);err('');$('wcode').textContent=c;keepAwake();hostRelay(c);pub()}else err('방을 만들지 못했어요. 잠시 후 다시 시도하세요')}});
   p.on('disconnected',()=>{try{p.reconnect()}catch(e){}});
 }
 let rhB=false;function rehost(n=0){if(!isHost||!code||(rhB&&n===0))return;rhB=true;const c=code;killPeer(peer);const p=new Peer(PFX+c.toLowerCase(),ICE);peer=p;
@@ -598,7 +599,7 @@ function onGuest(c){
         if(i>=0){G.seats[i].p=c.peer}
       }
       lobby=lobby.filter(x=>x.id!==c.peer&&x.nm!==nm||x.id===myId);
-      if(!lobby.some(x=>x.id===c.peer))lobby.push({id:c.peer,nm});
+      {const uu=/^[a-z0-9]{10,16}$/.test(String(d.u||''))?d.u:'';const ex=lobby.find(x=>x.id===c.peer);if(ex)ex.u=uu;else lobby.push({id:c.peer,nm,u:uu})}
       pub();
     }else if(d.t==='a')guestIn(c.peer,'a',d.s,d.k);
     else if(d.t==='emo'&&Number.isInteger(d.e)&&d.e>=0&&d.e<EMO.length){const now=Date.now();if((lastEmo[c.peer]||0)+700>now)return;lastEmo[c.peer]=now;relayEmo(c.peer,d.e)}
@@ -651,7 +652,7 @@ function relayJoin(c,cb){
  const tryB=()=>{if(dead)return;if(bi>=BRK.length){end();cb.fail();return}
   const u=BRK[bi++];const my=mqtt.connect(u,{clientId:rid+bi,clean:true,connectTimeout:6000,reconnectPeriod:0,keepalive:30});cl=my;vc.cl=my;
   const tt=setTimeout(()=>{if(!ok&&!dead){try{my.end(true)}catch(e){}tryB()}},8000);
-  my.on('connect',()=>{my.subscribe(T+'/g/'+rid,{qos:0},()=>{vc.send({t:'hello',nm:myNm});setTimeout(()=>{if(!ok&&!dead)vc.send({t:'hello',nm:myNm})},2500)})});
+  my.on('connect',()=>{my.subscribe(T+'/g/'+rid,{qos:0},()=>{vc.send({t:'hello',nm:myNm,u:UID});setTimeout(()=>{if(!ok&&!dead)vc.send({t:'hello',nm:myNm,u:UID})},2500)})});
   my.on('error',()=>{});
   my.on('message',(tp,pl)=>{if(dead||cl!==my)return;let m;try{m=JSON.parse(pl.toString())}catch(e){return}last=Date.now();
    if(!ok){ok=true;clearTimeout(tt);my.options.reconnectPeriod=2000;pi=setInterval(()=>{if(dead)return;vc.send({t:'ping'});if(Date.now()-last>25000){end();vc.emit('close')}},5000);cb.ok(vc,rid)}
@@ -678,7 +679,7 @@ function join(c){
     p=new Peer(ICE);
     p.on('open',id=>{
       const cn=p.connect(PFX+c.toLowerCase(),{reliable:true});
-      cn.on('open',()=>{if(done){try{cn.close()}catch(e){}return}relEnd();win(cn,p,id);cn.send({t:'hello',nm:myNm})});
+      cn.on('open',()=>{if(done){try{cn.close()}catch(e){}return}relEnd();win(cn,p,id);cn.send({t:'hello',nm:myNm,u:UID})});
       cn.on('data',gData);
       cn.on('close',()=>{if(conn===cn)lost()});
     });
@@ -745,7 +746,7 @@ function pickIds(t,n){
   return ids;
 }
 function startGame(){
-  const seats=lobby.slice(0,8).map(x=>({p:x.id,nm:x.nm}));
+  const seats=lobby.slice(0,8).map(x=>({p:x.id,nm:x.nm,u:x.u||''}));
   if(seats.length<1)return err('참가자가 없어요','werr');
   err('','werr');const k=seats.length;
   const n=Math.min(nQ,(B[th]||B.normal).length);
@@ -899,22 +900,25 @@ $('again').onclick=()=>{if(isHost){clearTimeout(ht);G={ph:'lobby',s:(G?G.s:0)+1,
 /* ===== 랭킹 (Firebase RTDB) ===== */
 const RVER=PFX==='dpquiz-ks-'?'ks':PFX==='dpquiz-pub-'?'pub':'kr';
 const RDB='https://quiz-survival-rank-default-rtdb.asia-southeast1.firebasedatabase.app/g/'+RVER;
+const RKA={};/* 같은 사람 옛 닉네임 → 대표 닉네임 */
 const TIER=['🧠 고지능','🤔 중지능','🥔 저지능'];
 let RK=null,RKat=0,RKbusy=false,rkAll=false;
 function recordGame(g){try{if(!isHost||!g||!Array.isArray(g.seats)||g.seats.length<2)return;
  const sc=g.seats.map((s,i)=>Math.max(0,Math.min(1500,(g.sc&&g.sc[i])|0))),mx=Math.max(...sc);
- const r=g.seats.map((s,i)=>({n:String(s.nm||'').trim().slice(0,10)||'손님',s:sc[i],w:(sc[i]===mx&&mx>0)?1:0}));
+ const r=g.seats.map((s,i)=>({n:String(s.nm||'').trim().slice(0,10)||'손님',s:sc[i],w:(sc[i]===mx&&mx>0)?1:0,u:String(s.u||'').slice(0,16)}));
  const gid=Date.now().toString(36)+'-'+((g.sd>>>0).toString(36));
- fetch(RDB+'/'+gid+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:{'.sv':'timestamp'},r})}).then(()=>loadRank(true)).catch(()=>{})}catch(e){}}
+ const put=b=>fetch(RDB+'/'+gid+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:{'.sv':'timestamp'},r:b})});put(r).then(x=>x.ok?x:put(r.map(({n,s,w})=>({n,s,w})))).then(()=>loadRank(true)).catch(()=>{})}catch(e){}}
 function loadRank(force){if(RKbusy||(!force&&RK&&Date.now()-RKat<30000))return;RKbusy=true;
- fetch(RDB+'.json?x='+Date.now(),{cache:'no-store'}).then(x=>x.json()).then(d=>{const m={};
-  for(const k in (d||{})){const x=d[k];if(!x||!x.r)continue;(Array.isArray(x.r)?x.r:Object.values(x.r)).forEach(p=>{if(!p||typeof p.n!=='string')return;const o=m[p.n]||(m[p.n]={n:p.n,w:0,s:0,g:0});o.w+=p.w?1:0;o.s+=(+p.s||0);o.g++})}
+ fetch(RDB+'.json?x='+Date.now(),{cache:'no-store'}).then(x=>x.json()).then(d=>{const m={},E=[],n2u={};
+  for(const k in (d||{})){const x=d[k];if(!x||!x.r)continue;(Array.isArray(x.r)?x.r:Object.values(x.r)).forEach(p=>{if(!p||typeof p.n!=='string'||p.n.startsWith('__'))return;const nm=RKA[p.n]||p.n;E.push({n:nm,raw:p.n,u:typeof p.u==='string'?p.u:'',s:+p.s||0,w:p.w?1:0,t:+x.t||0})})}
+  E.sort((a,b)=>a.t-b.t);E.forEach(e=>{if(e.u&&!RKA[e.raw]&&!n2u[e.n])n2u[e.n]=e.u});
+  E.forEach(e=>{const key=e.u?'u:'+e.u:(n2u[e.n]?'u:'+n2u[e.n]:'n:'+e.n);const o=m[key]||(m[key]={n:e.n,u:e.u||n2u[e.n]||'',w:0,s:0,g:0});o.w+=e.w;o.s+=e.s;o.g++;o.n=e.n});
   const L=Object.values(m);
   L.sort((a,b)=>b.w-a.w||b.s-a.s||a.g-b.g);
   L.forEach(o=>{const i=L.findIndex(x=>x.w===o.w&&x.s===o.s),p=L.length<2?0:i/L.length;o.t=p<0.3?0:p<0.7?1:2});RK=L;RKat=Date.now();RKbusy=false;drawRank()}).catch(()=>{RKbusy=false;if(!RK)['rkI','rkW','rkE'].forEach(id=>{const e=$(id);if(e)e.innerHTML='<div class="rkemp">랭킹을 불러오지 못했어요</div>'})})}
 function rkRow(o,i,me){return '<div class="rkr'+(me?' me':'')+'"><span class="no">'+(i+1)+'</span><span class="tier t'+o.t+'">'+TIER[o.t]+'</span><b>'+esc(o.n)+'</b><span class="wn">🏆'+o.w+'</span><span class="pt">'+o.s.toLocaleString()+'점</span></div>'}
 function rkList(n){const nm=(myNm||($('nick')&&$('nick').value)||'').trim();if(!RK||!RK.length)return '<div class="rkemp">아직 기록이 없어요. 2명 이상 한 판 끝까지 하면 등록돼요!</div>';
- let h=RK.slice(0,n).map((o,i)=>rkRow(o,i,o.n===nm)).join('');const mi=RK.findIndex(o=>o.n===nm);
+ let h=RK.slice(0,n).map((o,i)=>rkRow(o,i,(UID&&o.u===UID)||o.n===nm)).join('');const mi=RK.findIndex(o=>(UID&&o.u===UID)||o.n===nm);
  if(mi>=n)h+='<div class="rkgap">⋯</div>'+rkRow(RK[mi],mi,true);return h}
 function drawRank(){const a=$('rkI');if(a)a.innerHTML=rkList(rkAll?999:10);const mb=$('rkMore');if(mb)mb.style.display=RK&&RK.length>10?'':'none',mb&&(mb.textContent=rkAll?'접기':'전체 순위 보기 ('+(RK?RK.length:0)+'명)');
  const w=$('rkW');if(w)w.innerHTML=rkList(5);const e=$('rkE');if(e)e.innerHTML=rkList(10)}
